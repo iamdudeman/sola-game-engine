@@ -326,6 +326,7 @@ public abstract class GuiElement<Style extends BaseStyles, ElementType extends G
    */
   public ElementType removeChild(GuiElement<?, ?> child) {
     if (children.contains(child)) {
+      child.clearInteractionState();
       child.parent = null;
       children.remove(child);
       invalidateLayout();
@@ -613,6 +614,10 @@ public abstract class GuiElement<Style extends BaseStyles, ElementType extends G
     if (isLayoutChanged()) {
       Visibility visibility = styles().getPropertyValue(BaseStyles::visibility, DefaultStyleValues.VISIBILITY);
 
+      if (visibility != Visibility.VISIBLE) {
+        clearInteractionState();
+      }
+
       // If no visibility, then clear out all bounds so no layout space is taken
       if (visibility == Visibility.NONE) {
         boundConstraints = new GuiElementBounds(0, 0, 0, 0);
@@ -626,6 +631,35 @@ public abstract class GuiElement<Style extends BaseStyles, ElementType extends G
         LayoutUtil.updateAlignment(this);
         isLayoutChanged = false;
       }
+    }
+  }
+
+  /**
+   * Clears the hovered and active states of this element and all of its descendants. Elements that are not visible (or
+   * are detached) no longer receive the input events that would normally clear these states, so they must be reset
+   * explicitly, or they will persist until the element is shown again.
+   */
+  void clearInteractionState() {
+    // style condition evaluation requires the document, so detached elements are skipped (removeChild clears state before detaching)
+    if (!isAttached()) {
+      return;
+    }
+
+    if (isHovered) {
+      setHovered(false);
+
+      GuiMouseEvent mouseExitedEvent = getGuiDocument().createCurrentMousePositionEvent();
+
+      // only emit if there is a mouse position since touch based hovering does not emit mouseEntered
+      if (mouseExitedEvent != null) {
+        events.mouseExited().emit(mouseExitedEvent);
+      }
+    }
+
+    setActive(false);
+
+    for (var child : children) {
+      child.clearInteractionState();
     }
   }
 

@@ -75,10 +75,10 @@ public class GuiDocument {
     root.appendChildren(rootEle);
     rootEle.requestFocus();
 
-    var position = mouseInput.getMousePosition();
+    GuiMouseEvent mouseEvent = createCurrentMousePositionEvent();
 
-    if (position != null) {
-      rootEle.onMouseMoved(new GuiMouseEvent(new MouseEvent(MouseButton.NONE, (int) position.x(), (int) position.y())));
+    if (mouseEvent != null) {
+      rootEle.onMouseMoved(mouseEvent);
     }
   }
 
@@ -150,6 +150,20 @@ public class GuiDocument {
     }
 
     root.render(renderer);
+  }
+
+  /**
+   * @return a {@link GuiMouseEvent} at the current mouse position or null if there is no mouse position
+   */
+  @Nullable
+  GuiMouseEvent createCurrentMousePositionEvent() {
+    var position = mouseInput.getMousePosition();
+
+    if (position == null) {
+      return null;
+    }
+
+    return new GuiMouseEvent(new MouseEvent(MouseButton.NONE, (int) position.x(), (int) position.y()));
   }
 
   private void onKeyPressed(KeyEvent keyEvent) {

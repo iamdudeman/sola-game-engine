@@ -27,6 +27,11 @@ class LayoutUtil {
 
       Visibility visibility = child.styles().getPropertyValue(BaseStyles::visibility, DefaultStyleValues.VISIBILITY);
 
+      // non-visible elements do not receive input events, so hovered/active states must be cleared here
+      if (visibility != Visibility.VISIBLE) {
+        child.clearInteractionState();
+      }
+
       // If no visibility then clear out all bounds so no layout space is taken
       if (visibility == Visibility.NONE) {
         child.boundConstraints = new GuiElementBounds(0, 0, 0, 0);
