@@ -325,11 +325,12 @@ public abstract class GuiElement<Style extends BaseStyles, ElementType extends G
    * @return this
    */
   public ElementType clearChildren() {
-    children.iterator().forEachRemaining(child -> {
+    for (var child : children) {
       child.clearInteractionState();
       child.parent = null;
-      children.remove(child);
-    });
+    }
+
+    children.clear();
 
     invalidateLayout();
 
