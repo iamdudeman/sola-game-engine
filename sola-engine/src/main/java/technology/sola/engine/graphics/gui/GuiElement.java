@@ -396,8 +396,6 @@ public abstract class GuiElement<Style extends BaseStyles, ElementType extends G
   }
 
   /**
-   * Returns the number of child elements of this {@link GuiElement}.
-   *
    * @return the number of child elements of this {@link GuiElement}
    */
   public int getChildCount() {
