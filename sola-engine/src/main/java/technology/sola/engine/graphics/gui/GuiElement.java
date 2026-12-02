@@ -333,6 +333,7 @@ public abstract class GuiElement<Style extends BaseStyles, ElementType extends G
     children.clear();
 
     invalidateLayout();
+    ensureValidFocusAfterRemoval();
 
     return self();
   }
@@ -349,6 +350,7 @@ public abstract class GuiElement<Style extends BaseStyles, ElementType extends G
       child.parent = null;
       children.remove(child);
       invalidateLayout();
+      ensureValidFocusAfterRemoval();
     }
 
     return self();
@@ -362,14 +364,21 @@ public abstract class GuiElement<Style extends BaseStyles, ElementType extends G
    */
   public ElementType appendChildren(GuiElement<?, ?>... children) {
     for (GuiElement<?, ?> child : children) {
-      if (child.parent != null) {
-        child.parent.children.remove(child);
-        child.parent.invalidateLayout();
+      GuiElement<?, ?> previousParent = child.parent;
+
+      if (previousParent != null) {
+        previousParent.children.remove(child);
+        previousParent.invalidateLayout();
       }
 
       child.parent = this;
       child.invalidateLayout();
       this.children.add(child);
+
+      // focus may have moved with the child into a detached or hidden location
+      if (previousParent != null) {
+        previousParent.ensureValidFocusAfterRemoval();
+      }
     }
 
     this.invalidateLayout();
@@ -433,10 +442,16 @@ public abstract class GuiElement<Style extends BaseStyles, ElementType extends G
   }
 
   /**
+   * An element is only visible if both it and all of its ancestors are visible.
+   *
    * @return true if this element is visible
    */
   public boolean isVisible() {
-    return styleContainer.getPropertyValue(BaseStyles::visibility, DefaultStyleValues.VISIBILITY) == Visibility.VISIBLE;
+    if (styleContainer.getPropertyValue(BaseStyles::visibility, DefaultStyleValues.VISIBILITY) != Visibility.VISIBLE) {
+      return false;
+    }
+
+    return parent == null || parent.isVisible();
   }
 
   /**
@@ -705,6 +720,16 @@ public abstract class GuiElement<Style extends BaseStyles, ElementType extends G
 
     for (var child : children) {
       child.clearInteractionState();
+    }
+  }
+
+  /**
+   * If the focussed element was within a removed child, then focus is relocated starting from this element (its former
+   * parent) so that a detached element does not continue receiving key events.
+   */
+  private void ensureValidFocusAfterRemoval() {
+    if (isAttached()) {
+      getGuiDocument().ensureValidFocus(this);
     }
   }
 
