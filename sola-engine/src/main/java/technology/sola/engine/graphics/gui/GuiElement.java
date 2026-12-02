@@ -16,6 +16,7 @@ import technology.sola.engine.graphics.renderer.Renderer;
 import technology.sola.engine.input.Key;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 
 /**
@@ -383,6 +384,15 @@ public abstract class GuiElement<Style extends BaseStyles, ElementType extends G
    */
   public GuiElement<?, ?> getChild(int index) {
     return children.get(index);
+  }
+
+  /**
+   * Returns an iterator over the child elements of this {@link GuiElement}.
+   *
+   * @return an iterator over the child elements of this {@link GuiElement}
+   */
+  public Iterator<GuiElement<?, ?>> childrenIterator() {
+    return children.iterator();
   }
 
   /**
