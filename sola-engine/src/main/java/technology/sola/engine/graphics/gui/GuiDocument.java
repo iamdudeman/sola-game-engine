@@ -69,6 +69,9 @@ public class GuiDocument {
    * @param rootEle the new root element
    */
   public void setRootElement(GuiElement<?, ?> rootEle) {
+    // clear while still attached so mouse exit events can still be emitted
+    root.clearInteractionState();
+
     root = new RootGuiElement(this, assetLoaderProvider, platform.getRenderer().getWidth(), platform.getRenderer().getHeight());
     focussedElement = root;
 

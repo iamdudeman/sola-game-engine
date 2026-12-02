@@ -640,19 +640,17 @@ public abstract class GuiElement<Style extends BaseStyles, ElementType extends G
    * explicitly, or they will persist until the element is shown again.
    */
   void clearInteractionState() {
-    // style condition evaluation requires the document, so detached elements are skipped (removeChild clears state before detaching)
-    if (!isAttached()) {
-      return;
-    }
-
     if (isHovered) {
       setHovered(false);
 
-      GuiMouseEvent mouseExitedEvent = getGuiDocument().createCurrentMousePositionEvent();
+      // a simulated mouse exit event can only be created while attached to a document
+      if (isAttached()) {
+        GuiMouseEvent mouseExitedEvent = getGuiDocument().createCurrentMousePositionEvent();
 
-      // only emit if there is a mouse position since touch based hovering does not emit mouseEntered
-      if (mouseExitedEvent != null) {
-        events.mouseExited().emit(mouseExitedEvent);
+        // only emit if there is a mouse position since touch based hovering does not emit mouseEntered
+        if (mouseExitedEvent != null) {
+          events.mouseExited().emit(mouseExitedEvent);
+        }
       }
     }
 

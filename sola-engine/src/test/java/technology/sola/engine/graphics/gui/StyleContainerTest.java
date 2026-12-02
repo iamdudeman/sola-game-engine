@@ -17,6 +17,8 @@ class StyleContainerTest {
   @Test
   void test() {
     var guiElement = Mockito.mock(TextGuiElement.class);
+    // attached so invalidate evaluates conditions instead of taking the detached path
+    Mockito.when(guiElement.isAttached()).thenReturn(true);
     var styleContainer = new StyleContainer<>(guiElement);
 
     styleContainer.setStyles(
