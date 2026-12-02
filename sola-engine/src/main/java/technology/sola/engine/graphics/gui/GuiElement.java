@@ -31,13 +31,13 @@ public abstract class GuiElement<Style extends BaseStyles, ElementType extends G
    */
   protected final StyleContainer<Style> styleContainer;
   /**
-   * The list of children {@link GuiElement}s.
-   */
-  protected final List<GuiElement<?, ?>> children = new ArrayList<>();
-  /**
    * Includes only content size. Do not manually update this unless you know what you are doing!
    */
   protected GuiElementBounds contentBounds;
+  /**
+   * The list of children {@link GuiElement}s.
+   */
+  final List<GuiElement<?, ?>> children = new ArrayList<>();
   /**
    * The maximum allowed size an element can be. {@link GuiElement#bounds} may be smaller than this.
    */
@@ -319,6 +319,23 @@ public abstract class GuiElement<Style extends BaseStyles, ElementType extends G
   }
 
   /**
+   * Removes all children from this element.
+   *
+   * @return this
+   */
+  public ElementType clearChildren() {
+    children.iterator().forEachRemaining(child -> {
+      child.clearInteractionState();
+      child.parent = null;
+      children.remove(child);
+    });
+
+    invalidateLayout();
+
+    return self();
+  }
+
+  /**
    * Removes a child element from this element.
    *
    * @param child the child element to remove
@@ -356,6 +373,16 @@ public abstract class GuiElement<Style extends BaseStyles, ElementType extends G
     this.invalidateLayout();
 
     return self();
+  }
+
+  /**
+   * Returns the child element at the desired index.
+   *
+   * @param index the index of the child element to return
+   * @return the child element at the desired index
+   */
+  public GuiElement<?, ?> getChild(int index) {
+    return children.get(index);
   }
 
   /**
