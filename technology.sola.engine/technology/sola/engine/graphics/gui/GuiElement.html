@@ -101,19 +101,14 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Field</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code>protected final <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="GuiElement.html" title="class in technology.sola.engine.graphics.gui">GuiElement</a>&lt;?,<wbr>?&gt;&gt;</code></div>
-<div class="col-second even-row-color"><code><a href="#children" class="member-name-link">children</a></code></div>
+<div class="col-first even-row-color"><code>protected <a href="GuiElementBounds.html" title="class in technology.sola.engine.graphics.gui">GuiElementBounds</a></code></div>
+<div class="col-second even-row-color"><code><a href="#contentBounds" class="member-name-link">contentBounds</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">The list of children <a href="GuiElement.html" title="class in technology.sola.engine.graphics.gui"><code>GuiElement</code></a>s.</div>
-</div>
-<div class="col-first odd-row-color"><code>protected <a href="GuiElementBounds.html" title="class in technology.sola.engine.graphics.gui">GuiElementBounds</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#contentBounds" class="member-name-link">contentBounds</a></code></div>
-<div class="col-last odd-row-color">
 <div class="block">Includes only content size.</div>
 </div>
-<div class="col-first even-row-color"><code>protected final <a href="style/StyleContainer.html" title="class in technology.sola.engine.graphics.gui.style">StyleContainer</a>&lt;<a href="GuiElement.html" title="type parameter in GuiElement">Style</a>&gt;</code></div>
-<div class="col-second even-row-color"><code><a href="#styleContainer" class="member-name-link">styleContainer</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>protected final <a href="style/StyleContainer.html" title="class in technology.sola.engine.graphics.gui.style">StyleContainer</a>&lt;<a href="GuiElement.html" title="type parameter in GuiElement">Style</a>&gt;</code></div>
+<div class="col-second odd-row-color"><code><a href="#styleContainer" class="member-name-link">styleContainer</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">The <a href="style/StyleContainer.html" title="class in technology.sola.engine.graphics.gui.style"><code>StyleContainer</code></a> for the element.</div>
 </div>
 </div>
@@ -175,6 +170,16 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Calculates content dimensions for this element.</div>
 </div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Iterator.html" title="class or interface in java.util" class="external-link">Iterator</a>&lt;<a href="GuiElement.html" title="class in technology.sola.engine.graphics.gui">GuiElement</a>&lt;?,<wbr>?&gt;&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#childrenIterator()" class="member-name-link">childrenIterator</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns an iterator over the child elements of this <a href="GuiElement.html" title="class in technology.sola.engine.graphics.gui"><code>GuiElement</code></a>.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="GuiElement.html" title="type parameter in GuiElement">ElementType</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#clearChildren()" class="member-name-link">clearChildren</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Removes all children from this element.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="event/GuiElementEvents.html" title="class in technology.sola.engine.graphics.gui.event">GuiElementEvents</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#events()" class="member-name-link">events</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
@@ -203,6 +208,16 @@ loadScripts(document, 'script');</script>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getBounds()" class="member-name-link">getBounds</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Gets the <a href="GuiElementBounds.html" title="class in technology.sola.engine.graphics.gui"><code>GuiElementBounds</code></a> that contains the top, left and full width and height of the element.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="GuiElement.html" title="class in technology.sola.engine.graphics.gui">GuiElement</a>&lt;?,<wbr>?&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getChild(int)" class="member-name-link">getChild</a><wbr>(int&nbsp;index)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the child element at the desired index.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getChildCount()" class="member-name-link">getChildCount</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the number of child elements of this <a href="GuiElement.html" title="class in technology.sola.engine.graphics.gui"><code>GuiElement</code></a>.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="GuiElementBounds.html" title="class in technology.sola.engine.graphics.gui">GuiElementBounds</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getContentBounds()" class="member-name-link">getContentBounds</a>()</code></div>
@@ -248,7 +263,9 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isVisible()" class="member-name-link">isVisible</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">An element is only visible if both it and all of its ancestors are visible.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="GuiElement.html" title="type parameter in GuiElement">ElementType</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#removeChild(technology.sola.engine.graphics.gui.GuiElement)" class="member-name-link">removeChild</a><wbr>(<a href="GuiElement.html" title="class in technology.sola.engine.graphics.gui">GuiElement</a>&lt;?,<wbr>?&gt;&nbsp;child)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
@@ -312,13 +329,6 @@ loadScripts(document, 'script');</script>
 <h3>styleContainer</h3>
 <div class="member-signature"><span class="modifiers">protected final</span>&nbsp;<span class="return-type"><a href="style/StyleContainer.html" title="class in technology.sola.engine.graphics.gui.style">StyleContainer</a>&lt;<a href="GuiElement.html" title="type parameter in GuiElement">Style</a> extends <a href="style/BaseStyles.html" title="class in technology.sola.engine.graphics.gui.style">BaseStyles</a>&gt;</span>&nbsp;<span class="element-name">styleContainer</span></div>
 <div class="block">The <a href="style/StyleContainer.html" title="class in technology.sola.engine.graphics.gui.style"><code>StyleContainer</code></a> for the element.</div>
-</section>
-</li>
-<li>
-<section class="detail" id="children">
-<h3>children</h3>
-<div class="member-signature"><span class="modifiers">protected final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="GuiElement.html" title="class in technology.sola.engine.graphics.gui">GuiElement</a>&lt;?,<wbr>?&gt;&gt;</span>&nbsp;<span class="element-name">children</span></div>
-<div class="block">The list of children <a href="GuiElement.html" title="class in technology.sola.engine.graphics.gui"><code>GuiElement</code></a>s.</div>
 </section>
 </li>
 <li>
@@ -608,6 +618,17 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
+<section class="detail" id="clearChildren()">
+<h3>clearChildren</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="GuiElement.html" title="type parameter in GuiElement">ElementType</a></span>&nbsp;<span class="element-name">clearChildren</span>()</div>
+<div class="block">Removes all children from this element.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>this</dd>
+</dl>
+</section>
+</li>
+<li>
 <section class="detail" id="removeChild(technology.sola.engine.graphics.gui.GuiElement)">
 <h3>removeChild</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="GuiElement.html" title="type parameter in GuiElement">ElementType</a></span>&nbsp;<span class="element-name">removeChild</span><wbr><span class="parameters">(<a href="GuiElement.html" title="class in technology.sola.engine.graphics.gui">GuiElement</a>&lt;?,<wbr>?&gt;&nbsp;child)</span></div>
@@ -630,6 +651,41 @@ loadScripts(document, 'script');</script>
 <dd><code>children</code> - the child elements to add</dd>
 <dt>Returns:</dt>
 <dd>this</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="getChild(int)">
+<h3>getChild</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="GuiElement.html" title="class in technology.sola.engine.graphics.gui">GuiElement</a>&lt;?,<wbr>?&gt;</span>&nbsp;<span class="element-name">getChild</span><wbr><span class="parameters">(int&nbsp;index)</span></div>
+<div class="block">Returns the child element at the desired index.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>index</code> - the index of the child element to return</dd>
+<dt>Returns:</dt>
+<dd>the child element at the desired index</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="childrenIterator()">
+<h3>childrenIterator</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Iterator.html" title="class or interface in java.util" class="external-link">Iterator</a>&lt;<a href="GuiElement.html" title="class in technology.sola.engine.graphics.gui">GuiElement</a>&lt;?,<wbr>?&gt;&gt;</span>&nbsp;<span class="element-name">childrenIterator</span>()</div>
+<div class="block">Returns an iterator over the child elements of this <a href="GuiElement.html" title="class in technology.sola.engine.graphics.gui"><code>GuiElement</code></a>.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>an iterator over the child elements of this <a href="GuiElement.html" title="class in technology.sola.engine.graphics.gui"><code>GuiElement</code></a></dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="getChildCount()">
+<h3>getChildCount</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getChildCount</span>()</div>
+<div class="block">Returns the number of child elements of this <a href="GuiElement.html" title="class in technology.sola.engine.graphics.gui"><code>GuiElement</code></a>.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the number of child elements of this <a href="GuiElement.html" title="class in technology.sola.engine.graphics.gui"><code>GuiElement</code></a></dd>
 </dl>
 </section>
 </li>
@@ -665,6 +721,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="isVisible()">
 <h3>isVisible</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isVisible</span>()</div>
+<div class="block">An element is only visible if both it and all of its ancestors are visible.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>true if this element is visible</dd>
