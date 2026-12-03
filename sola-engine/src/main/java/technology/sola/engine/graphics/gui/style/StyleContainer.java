@@ -24,6 +24,7 @@ public class StyleContainer<Style extends BaseStyles> {
   private boolean[] conditionsArray;
   private boolean hasHoverCondition = false;
   private boolean hasActiveCondition = false;
+  private boolean areConditionsStale = false;
 
   /**
    * Creates a StyleContainer instance for a {@link GuiElement}.
@@ -40,7 +41,18 @@ public class StyleContainer<Style extends BaseStyles> {
    * Invalidates the cached condition evaluations if a change has happened.
    */
   public void invalidate() {
-    boolean hasChanged = false;
+    // Conditions may depend on the GuiDocument (such as focus), so they cannot be evaluated while detached. Clear the
+    // cache so styles are recomputed and force a resync of the conditions on the next attached invalidation.
+    if (!guiElement.isAttached()) {
+      areConditionsStale = true;
+      computedCache.clear();
+      guiElement.invalidateLayout();
+      return;
+    }
+
+    boolean hasChanged = areConditionsStale;
+
+    areConditionsStale = false;
 
     for (int i = 0; i < this.conditionalStyles.size(); i++) {
       boolean result = conditionalStyles.get(i).condition().apply(guiElement);
@@ -66,6 +78,8 @@ public class StyleContainer<Style extends BaseStyles> {
   public final void setStyles(List<ConditionalStyle<Style>> styles) {
     this.conditionalStyles = styles;
     conditionsArray = new boolean[styles.size()];
+    // conditionsArray has not been evaluated for the new styles yet, so force a resync on the next invalidation
+    areConditionsStale = true;
     computedCache.clear();
     recalculateConditions();
     guiElement.invalidateLayout();

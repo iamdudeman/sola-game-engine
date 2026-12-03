@@ -2,7 +2,7 @@
 
 ## Known Bugs List
 
-* issues with removing gui elements when clicking another gui element (need to stabilize this)
+*
 
 ### Low-priority bugs
 

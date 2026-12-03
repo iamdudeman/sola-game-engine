@@ -5,6 +5,8 @@ import org.jspecify.annotations.Nullable;
 import technology.sola.engine.assets.AssetLoaderProvider;
 import technology.sola.engine.graphics.gui.event.GuiKeyEvent;
 import technology.sola.engine.graphics.gui.style.BaseStyles;
+import technology.sola.engine.graphics.gui.style.DefaultStyleValues;
+import technology.sola.engine.graphics.gui.style.property.Visibility;
 import technology.sola.engine.graphics.renderer.BlendMode;
 import technology.sola.engine.graphics.renderer.Renderer;
 
@@ -50,6 +52,12 @@ class RootGuiElement extends GuiElement<BaseStyles, RootGuiElement> {
   @Override
   public boolean isAttached() {
     return guiDocument.root == this;
+  }
+
+  @Override
+  public boolean isVisible() {
+    // the root has no ancestors, so only its own visibility matters
+    return styleContainer.getPropertyValue(BaseStyles::visibility, DefaultStyleValues.VISIBILITY) == Visibility.VISIBLE;
   }
 
   @Override

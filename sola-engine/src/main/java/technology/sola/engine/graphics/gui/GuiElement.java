@@ -16,6 +16,7 @@ import technology.sola.engine.graphics.renderer.Renderer;
 import technology.sola.engine.input.Key;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 
 /**
@@ -31,13 +32,13 @@ public abstract class GuiElement<Style extends BaseStyles, ElementType extends G
    */
   protected final StyleContainer<Style> styleContainer;
   /**
-   * The list of children {@link GuiElement}s.
-   */
-  protected final List<GuiElement<?, ?>> children = new ArrayList<>();
-  /**
    * Includes only content size. Do not manually update this unless you know what you are doing!
    */
   protected GuiElementBounds contentBounds;
+  /**
+   * The list of children {@link GuiElement}s.
+   */
+  final List<GuiElement<?, ?>> children = new ArrayList<>();
   /**
    * The maximum allowed size an element can be. {@link GuiElement#bounds} may be smaller than this.
    */
@@ -319,6 +320,25 @@ public abstract class GuiElement<Style extends BaseStyles, ElementType extends G
   }
 
   /**
+   * Removes all children from this element.
+   *
+   * @return this
+   */
+  public ElementType clearChildren() {
+    for (var child : children) {
+      child.clearInteractionState();
+      child.parent = null;
+    }
+
+    children.clear();
+
+    invalidateLayout();
+    ensureValidFocusAfterRemoval();
+
+    return self();
+  }
+
+  /**
    * Removes a child element from this element.
    *
    * @param child the child element to remove
@@ -326,9 +346,11 @@ public abstract class GuiElement<Style extends BaseStyles, ElementType extends G
    */
   public ElementType removeChild(GuiElement<?, ?> child) {
     if (children.contains(child)) {
+      child.clearInteractionState();
       child.parent = null;
       children.remove(child);
       invalidateLayout();
+      ensureValidFocusAfterRemoval();
     }
 
     return self();
@@ -342,19 +364,54 @@ public abstract class GuiElement<Style extends BaseStyles, ElementType extends G
    */
   public ElementType appendChildren(GuiElement<?, ?>... children) {
     for (GuiElement<?, ?> child : children) {
-      if (child.parent != null) {
-        child.parent.children.remove(child);
-        child.parent.invalidateLayout();
+      GuiElement<?, ?> previousParent = child.parent;
+
+      if (previousParent != null) {
+        previousParent.children.remove(child);
+        previousParent.invalidateLayout();
       }
 
       child.parent = this;
       child.invalidateLayout();
       this.children.add(child);
+
+      // focus may have moved with the child into a detached or hidden location
+      if (previousParent != null) {
+        previousParent.ensureValidFocusAfterRemoval();
+      }
     }
 
     this.invalidateLayout();
 
     return self();
+  }
+
+  /**
+   * Returns the child element at the desired index.
+   *
+   * @param index the index of the child element to return
+   * @return the child element at the desired index
+   */
+  public GuiElement<?, ?> getChild(int index) {
+    return children.get(index);
+  }
+
+  /**
+   * Returns an iterator over the child elements of this {@link GuiElement}.
+   *
+   * @return an iterator over the child elements of this {@link GuiElement}
+   */
+  public Iterator<GuiElement<?, ?>> childrenIterator() {
+    return children.iterator();
+  }
+
+  /**
+   * Returns the number of child elements of this {@link GuiElement}.
+   *
+   * @return the number of child elements of this {@link GuiElement}
+   */
+  public int getChildCount() {
+    return children.size();
   }
 
   /**
@@ -385,10 +442,16 @@ public abstract class GuiElement<Style extends BaseStyles, ElementType extends G
   }
 
   /**
+   * An element is only visible if both it and all of its ancestors are visible.
+   *
    * @return true if this element is visible
    */
   public boolean isVisible() {
-    return styleContainer.getPropertyValue(BaseStyles::visibility, DefaultStyleValues.VISIBILITY) == Visibility.VISIBLE;
+    if (styleContainer.getPropertyValue(BaseStyles::visibility, DefaultStyleValues.VISIBILITY) != Visibility.VISIBLE) {
+      return false;
+    }
+
+    return parent == null || parent.isVisible();
   }
 
   /**
@@ -613,6 +676,10 @@ public abstract class GuiElement<Style extends BaseStyles, ElementType extends G
     if (isLayoutChanged()) {
       Visibility visibility = styles().getPropertyValue(BaseStyles::visibility, DefaultStyleValues.VISIBILITY);
 
+      if (visibility != Visibility.VISIBLE) {
+        clearInteractionState();
+      }
+
       // If no visibility, then clear out all bounds so no layout space is taken
       if (visibility == Visibility.NONE) {
         boundConstraints = new GuiElementBounds(0, 0, 0, 0);
@@ -626,6 +693,43 @@ public abstract class GuiElement<Style extends BaseStyles, ElementType extends G
         LayoutUtil.updateAlignment(this);
         isLayoutChanged = false;
       }
+    }
+  }
+
+  /**
+   * Clears the hovered and active states of this element and all of its descendants. Elements that are not visible (or
+   * are detached) no longer receive the input events that would normally clear these states, so they must be reset
+   * explicitly, or they will persist until the element is shown again.
+   */
+  void clearInteractionState() {
+    if (isHovered) {
+      setHovered(false);
+
+      // a simulated mouse exit event can only be created while attached to a document
+      if (isAttached()) {
+        GuiMouseEvent mouseExitedEvent = getGuiDocument().createCurrentMousePositionEvent();
+
+        // only emit if there is a mouse position since touch based hovering does not emit mouseEntered
+        if (mouseExitedEvent != null) {
+          events.mouseExited().emit(mouseExitedEvent);
+        }
+      }
+    }
+
+    setActive(false);
+
+    for (var child : children) {
+      child.clearInteractionState();
+    }
+  }
+
+  /**
+   * If the focussed element was within a removed child, then focus is relocated starting from this element (its former
+   * parent) so that a detached element does not continue receiving key events.
+   */
+  private void ensureValidFocusAfterRemoval() {
+    if (isAttached()) {
+      getGuiDocument().ensureValidFocus(this);
     }
   }
 

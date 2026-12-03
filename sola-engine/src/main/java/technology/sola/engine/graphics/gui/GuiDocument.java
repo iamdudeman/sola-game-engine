@@ -69,16 +69,19 @@ public class GuiDocument {
    * @param rootEle the new root element
    */
   public void setRootElement(GuiElement<?, ?> rootEle) {
+    // clear while still attached so mouse exit events can still be emitted
+    root.clearInteractionState();
+
     root = new RootGuiElement(this, assetLoaderProvider, platform.getRenderer().getWidth(), platform.getRenderer().getHeight());
     focussedElement = root;
 
     root.appendChildren(rootEle);
     rootEle.requestFocus();
 
-    var position = mouseInput.getMousePosition();
+    GuiMouseEvent mouseEvent = createCurrentMousePositionEvent();
 
-    if (position != null) {
-      rootEle.onMouseMoved(new GuiMouseEvent(new MouseEvent(MouseButton.NONE, (int) position.x(), (int) position.y())));
+    if (mouseEvent != null) {
+      rootEle.onMouseMoved(mouseEvent);
     }
   }
 
@@ -137,6 +140,7 @@ public class GuiDocument {
    */
   public void update() {
     root.recalculateLayout();
+    ensureValidFocus(focussedElement);
   }
 
   /**
@@ -152,8 +156,71 @@ public class GuiDocument {
     root.render(renderer);
   }
 
+  /**
+   * @return a {@link GuiMouseEvent} at the current mouse position or null if there is no mouse position
+   */
+  @Nullable
+  GuiMouseEvent createCurrentMousePositionEvent() {
+    var position = mouseInput.getMousePosition();
+
+    if (position == null) {
+      return null;
+    }
+
+    return new GuiMouseEvent(new MouseEvent(MouseButton.NONE, (int) position.x(), (int) position.y()));
+  }
+
+  /**
+   * Ensures that the currently focussed element is still attached and focusable (for example, it has not been removed
+   * or hidden). If it is not, then focus is relocated to the nearest element that can take focus, starting with
+   * startingElement and moving up through its ancestors. If no ancestor can take focus, then focus falls back to the
+   * root element's children and then the root itself.
+   *
+   * @param startingElement the element to start searching from (such as the parent of a removed child)
+   * @return true if focus had to be relocated
+   */
+  boolean ensureValidFocus(GuiElement<?, ?> startingElement) {
+    if (hasValidFocus()) {
+      return false;
+    }
+
+    GuiElement<?, ?> candidate = startingElement;
+
+    // getParent is only safe to call while attached, detached candidates fall through to the root fallback
+    while (candidate != root && candidate.isAttached()) {
+      candidate.requestFocus();
+
+      if (hasValidFocus()) {
+        return true;
+      }
+
+      candidate = candidate.getParent();
+    }
+
+    for (var child : root.children) {
+      child.requestFocus();
+
+      if (hasValidFocus()) {
+        return true;
+      }
+    }
+
+    requestFocus(root);
+
+    return true;
+  }
+
+  private boolean hasValidFocus() {
+    return focussedElement.isAttached() && focussedElement.isFocusable();
+  }
+
   private void onKeyPressed(KeyEvent keyEvent) {
     if (!isVisible) {
+      return;
+    }
+
+    // drop the event if focus was relocated so the newly focussed element does not act on it
+    if (ensureValidFocus(focussedElement)) {
       return;
     }
 
@@ -162,6 +229,11 @@ public class GuiDocument {
 
   private void onKeyReleased(KeyEvent keyEvent) {
     if (!isVisible) {
+      return;
+    }
+
+    // drop the event if focus was relocated so the newly focussed element does not act on it
+    if (ensureValidFocus(focussedElement)) {
       return;
     }
 
