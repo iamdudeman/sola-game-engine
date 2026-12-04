@@ -418,6 +418,10 @@ public abstract class GuiElement<Style extends BaseStyles, ElementType extends G
    * @return true if the layout of this element has been changed
    */
   public boolean isLayoutChanged() {
+    if (!isAttached()) {
+      return false;
+    }
+
     return isLayoutChanged || children.stream().anyMatch(GuiElement::isLayoutChanged);
   }
 
