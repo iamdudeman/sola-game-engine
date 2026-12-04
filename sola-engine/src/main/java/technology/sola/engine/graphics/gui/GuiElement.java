@@ -415,7 +415,7 @@ public abstract class GuiElement<Style extends BaseStyles, ElementType extends G
   }
 
   /**
-   * @return true if the layout of this element has been changed and the element is still attached
+   * @return true if the layout of this element and has been changed and is attached
    */
   public boolean isLayoutChanged() {
     if (!isAttached()) {
