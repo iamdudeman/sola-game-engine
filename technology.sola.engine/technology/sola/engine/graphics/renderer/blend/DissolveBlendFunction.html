@@ -114,10 +114,17 @@ implements <a href="BlendFunction.html" title="interface in technology.sola.engi
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#set(int%5B%5D,int,technology.sola.engine.graphics.Color)" class="member-name-link">set</a><wbr>(int[]&nbsp;pixels,
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#set(int%5B%5D,int,int)" class="member-name-link">set</a><wbr>(int[]&nbsp;pixels,
+ int&nbsp;pixelIndex,
+ int&nbsp;argb)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Method called to set the color of the pixel at pixelIndex using a 4-byte argb integer for the top pixel.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#set(int%5B%5D,int,technology.sola.engine.graphics.Color)" class="member-name-link">set</a><wbr>(int[]&nbsp;pixels,
  int&nbsp;pixelIndex,
  <a href="../../Color.html" title="class in technology.sola.engine.graphics">Color</a>&nbsp;color)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Method called to set the color of the pixel at pixelIndex.</div>
 </div>
 </div>
@@ -166,6 +173,26 @@ implements <a href="BlendFunction.html" title="interface in technology.sola.engi
 <dd><code>pixels</code> - the array of pixels</dd>
 <dd><code>pixelIndex</code> - the index of the destination pixel to modify</dd>
 <dd><code>color</code> - the <a href="../../Color.html" title="class in technology.sola.engine.graphics"><code>Color</code></a> of the top pixel being applied</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="set(int[],int,int)">
+<h3>set</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">set</span><wbr><span class="parameters">(int[]&nbsp;pixels,
+ int&nbsp;pixelIndex,
+ int&nbsp;argb)</span></div>
+<div class="block"><span class="descfrm-type-label">Description copied from interface:&nbsp;<code><a href="BlendFunction.html#set(int%5B%5D,int,int)">BlendFunction</a></code></span></div>
+<div class="block">Method called to set the color of the pixel at pixelIndex using a 4-byte argb integer for the top pixel. The default
+ implementation delegates to <a href="BlendFunction.html#set(int%5B%5D,int,technology.sola.engine.graphics.Color)"><code>BlendFunction.set(int[], int, Color)</code></a>. Implementations should override this to avoid creating
+ a <a href="../../Color.html" title="class in technology.sola.engine.graphics"><code>Color</code></a> instance for every pixel drawn.</div>
+<dl class="notes">
+<dt>Specified by:</dt>
+<dd><code><a href="BlendFunction.html#set(int%5B%5D,int,int)">set</a></code>&nbsp;in interface&nbsp;<code><a href="BlendFunction.html" title="interface in technology.sola.engine.graphics.renderer.blend">BlendFunction</a></code></dd>
+<dt>Parameters:</dt>
+<dd><code>pixels</code> - the array of pixels</dd>
+<dd><code>pixelIndex</code> - the index of the destination pixel to modify</dd>
+<dd><code>argb</code> - the 4-byte argb integer of the top pixel being applied</dd>
 </dl>
 </section>
 </li>

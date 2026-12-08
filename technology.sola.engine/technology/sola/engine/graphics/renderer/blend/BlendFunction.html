@@ -94,17 +94,24 @@ loadScripts(document, 'script');</script>
 <section class="method-summary" id="method-summary">
 <h2>Method Summary</h2>
 <div id="method-summary-table">
-<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab3" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab3', 3)" class="table-tab">Abstract Methods</button></div>
+<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab3" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab3', 3)" class="table-tab">Abstract Methods</button><button id="method-summary-table-tab5" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab5', 3)" class="table-tab">Default Methods</button></div>
 <div id="method-summary-table.tabpanel" role="tabpanel" aria-labelledby="method-summary-table-tab0">
 <div class="summary-table three-column-summary">
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#set(int%5B%5D,int,technology.sola.engine.graphics.Color)" class="member-name-link">set</a><wbr>(int[]&nbsp;pixels,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#set(int%5B%5D,int,int)" class="member-name-link">set</a><wbr>(int[]&nbsp;pixels,
+ int&nbsp;pixelIndex,
+ int&nbsp;argb)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
+<div class="block">Method called to set the color of the pixel at pixelIndex using a 4-byte argb integer for the top pixel.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#set(int%5B%5D,int,technology.sola.engine.graphics.Color)" class="member-name-link">set</a><wbr>(int[]&nbsp;pixels,
  int&nbsp;pixelIndex,
  <a href="../../Color.html" title="class in technology.sola.engine.graphics">Color</a>&nbsp;color)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Method called to set the color of the pixel at pixelIndex.</div>
 </div>
 </div>
@@ -133,6 +140,23 @@ loadScripts(document, 'script');</script>
 <dd><code>pixels</code> - the array of pixels</dd>
 <dd><code>pixelIndex</code> - the index of the destination pixel to modify</dd>
 <dd><code>color</code> - the <a href="../../Color.html" title="class in technology.sola.engine.graphics"><code>Color</code></a> of the top pixel being applied</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="set(int[],int,int)">
+<h3>set</h3>
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">set</span><wbr><span class="parameters">(int[]&nbsp;pixels,
+ int&nbsp;pixelIndex,
+ int&nbsp;argb)</span></div>
+<div class="block">Method called to set the color of the pixel at pixelIndex using a 4-byte argb integer for the top pixel. The default
+ implementation delegates to <a href="#set(int%5B%5D,int,technology.sola.engine.graphics.Color)"><code>set(int[], int, Color)</code></a>. Implementations should override this to avoid creating
+ a <a href="../../Color.html" title="class in technology.sola.engine.graphics"><code>Color</code></a> instance for every pixel drawn.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>pixels</code> - the array of pixels</dd>
+<dd><code>pixelIndex</code> - the index of the destination pixel to modify</dd>
+<dd><code>argb</code> - the 4-byte argb integer of the top pixel being applied</dd>
 </dl>
 </section>
 </li>
