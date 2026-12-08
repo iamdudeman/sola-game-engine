@@ -11,7 +11,6 @@ import technology.sola.engine.graphics.renderer.Layer;
 import technology.sola.engine.graphics.renderer.Renderer;
 import technology.sola.math.SolaMath;
 import technology.sola.math.linear.Matrix3D;
-import technology.sola.math.linear.Vector2D;
 
 import java.util.List;
 
@@ -142,14 +141,18 @@ public class ScreenSpaceLightMapGraphicsModule extends SolaGraphicsModule {
     float oneOverRadius = 1f / radius;
 
     for (int i = -radiusInt; i <= radius; i++) {
+      int py = yInt + i;
+      float dy = py - centerY;
+      float dySquared = dy * dy;
+
       for (int j = -radiusInt; j <= radius; j++) {
         if (j * j + i * i <= radiusSquaredInt) {
           int px = xInt + j;
-          int py = yInt + i;
-          float distance = new Vector2D(px, py).distance(new Vector2D(centerX, centerY)) * oneOverRadius;
+          float dx = px - centerX;
+          float distance = (float) Math.sqrt(dx * dx + dySquared) * oneOverRadius;
           int alpha = Math.round(lightComponent.calculateAttenuation(distance) * color.getAlpha());
 
-          renderer.setPixel(px, py, color.updateAlpha(alpha));
+          renderer.setPixel(px, py, Color.calculateHexInt(alpha, color.getRed(), color.getGreen(), color.getBlue()));
         }
       }
     }

@@ -10,13 +10,18 @@ import technology.sola.engine.graphics.Color;
 public class LightenBlendFunction implements BlendFunction {
   @Override
   public void set(int[] pixels, int pixelIndex, Color color) {
-    Color currentColor = Color.of(pixels[pixelIndex]);
+    set(pixels, pixelIndex, color.hexInt());
+  }
+
+  @Override
+  public void set(int[] pixels, int pixelIndex, int argb) {
+    int current = pixels[pixelIndex];
 
     pixels[pixelIndex] = Color.calculateHexInt(
-      Math.max(currentColor.getAlpha(), color.getAlpha()),
-      Math.max(currentColor.getRed(), color.getRed()),
-      Math.max(currentColor.getGreen(), color.getGreen()),
-      Math.max(currentColor.getBlue(), color.getBlue())
+      Math.max((current >>> 24) & 0xFF, (argb >>> 24) & 0xFF),
+      Math.max((current >> 16) & 0xFF, (argb >> 16) & 0xFF),
+      Math.max((current >> 8) & 0xFF, (argb >> 8) & 0xFF),
+      Math.max(current & 0xFF, argb & 0xFF)
     );
   }
 }

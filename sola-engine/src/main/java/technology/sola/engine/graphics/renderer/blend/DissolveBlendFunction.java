@@ -16,4 +16,11 @@ public class DissolveBlendFunction implements BlendFunction {
       pixels[pixelIndex] = color.hexInt();
     }
   }
+
+  @Override
+  public void set(int[] pixels, int pixelIndex, int argb) {
+    if (SolaRandom.nextInt(0, 255) < ((argb >>> 24) & 0xFF)) {
+      pixels[pixelIndex] = argb;
+    }
+  }
 }

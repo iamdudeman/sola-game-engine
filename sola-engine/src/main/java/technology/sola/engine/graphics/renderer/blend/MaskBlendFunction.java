@@ -14,4 +14,11 @@ public class MaskBlendFunction implements BlendFunction {
       pixels[pixelIndex] = color.hexInt();
     }
   }
+
+  @Override
+  public void set(int[] pixels, int pixelIndex, int argb) {
+    if (((argb >>> 24) & 0xFF) == 255) {
+      pixels[pixelIndex] = argb;
+    }
+  }
 }

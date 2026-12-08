@@ -10,12 +10,17 @@ import technology.sola.engine.graphics.Color;
 public class LinearDodgeBlendFunction implements BlendFunction {
   @Override
   public void set(int[] pixels, int pixelIndex, Color color) {
-    Color currentColor = Color.of(pixels[pixelIndex]);
+    set(pixels, pixelIndex, color.hexInt());
+  }
+
+  @Override
+  public void set(int[] pixels, int pixelIndex, int argb) {
+    int current = pixels[pixelIndex];
 
     pixels[pixelIndex] = Color.calculateHexInt(
-      Math.min(255, currentColor.getRed() + color.getRed()),
-      Math.min(255, currentColor.getGreen() + color.getGreen()),
-      Math.min(255, currentColor.getBlue() + color.getBlue())
+      Math.min(255, ((current >> 16) & 0xFF) + ((argb >> 16) & 0xFF)),
+      Math.min(255, ((current >> 8) & 0xFF) + ((argb >> 8) & 0xFF)),
+      Math.min(255, (current & 0xFF) + (argb & 0xFF))
     );
   }
 }
