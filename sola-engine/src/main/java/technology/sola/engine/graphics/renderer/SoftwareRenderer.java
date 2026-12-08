@@ -107,6 +107,15 @@ public class SoftwareRenderer extends Canvas implements Renderer {
   }
 
   @Override
+  public void setPixel(int x, int y, int color) {
+    if (x >= clampX && x < clampMaxX && y >= clampY && y < clampMaxY) {
+      int pixelIndex = x + y * width;
+
+      this.blendFunction.set(this.pixels, pixelIndex, color);
+    }
+  }
+
+  @Override
   public void drawLine(float x1, float y1, float x2, float y2, Color color) {
     drawLineInt(
       SolaMath.fastRound(x1), SolaMath.fastRound(y1),

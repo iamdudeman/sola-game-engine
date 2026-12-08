@@ -12,4 +12,9 @@ public class NoBlendFunction implements BlendFunction {
   public void set(int[] pixels, int pixelIndex, Color color) {
     pixels[pixelIndex] = color.hexInt();
   }
+
+  @Override
+  public void set(int[] pixels, int pixelIndex, int argb) {
+    pixels[pixelIndex] = argb;
+  }
 }

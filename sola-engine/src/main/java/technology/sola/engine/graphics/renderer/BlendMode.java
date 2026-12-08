@@ -63,4 +63,9 @@ public enum BlendMode implements BlendFunction {
   public void set(int[] pixels, int pixelIndex, Color color) {
     blendFunction.set(pixels, pixelIndex, color);
   }
+
+  @Override
+  public void set(int[] pixels, int pixelIndex, int argb) {
+    blendFunction.set(pixels, pixelIndex, argb);
+  }
 }

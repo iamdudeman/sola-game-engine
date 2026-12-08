@@ -12,13 +12,18 @@ import technology.sola.math.SolaMath;
 public class MultiplyBlendFunction implements BlendFunction {
   @Override
   public void set(int[] pixels, int pixelIndex, Color color) {
-    Color currentColor = Color.of(pixels[pixelIndex]);
+    set(pixels, pixelIndex, color.hexInt());
+  }
+
+  @Override
+  public void set(int[] pixels, int pixelIndex, int argb) {
+    int current = pixels[pixelIndex];
 
     pixels[pixelIndex] = Color.calculateHexInt(
-      currentColor.getAlpha(),
-      SolaMath.fastRound(currentColor.getRed() * (color.getRed() * Color.ONE_DIV_255)),
-      SolaMath.fastRound(currentColor.getGreen() * (color.getGreen() * Color.ONE_DIV_255)),
-      SolaMath.fastRound(currentColor.getBlue() * (color.getBlue() * Color.ONE_DIV_255))
+      (current >>> 24) & 0xFF,
+      SolaMath.fastRound(((current >> 16) & 0xFF) * (((argb >> 16) & 0xFF) * Color.ONE_DIV_255)),
+      SolaMath.fastRound(((current >> 8) & 0xFF) * (((argb >> 8) & 0xFF) * Color.ONE_DIV_255)),
+      SolaMath.fastRound((current & 0xFF) * ((argb & 0xFF) * Color.ONE_DIV_255))
     );
   }
 }
