@@ -14,7 +14,7 @@ import technology.sola.engine.graphics.components.animation.TransformAnimatorCom
 public class TransformAnimatorSystem extends EcsSystem {
   @Override
   public void update(World world, float deltaTime) {
-    for (var entry : world.createView().of(TransformComponent.class, TransformAnimatorComponent.class).getEntries()) {
+    for (var entry : world.view().of(TransformComponent.class, TransformAnimatorComponent.class).getEntries()) {
       TransformComponent transformComponent = entry.c1();
       TransformAnimatorComponent transformAnimatorComponent = entry.c2();
 

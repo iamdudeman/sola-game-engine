@@ -249,7 +249,7 @@ public class SimplePlatformerGame extends Sola {
   private static class MovingPlatformSystem extends EcsSystem {
     @Override
     public void update(World world, float deltaTime) {
-      world.createView().of(MovingPlatformComponent.class, DynamicBodyComponent.class)
+      world.view().of(MovingPlatformComponent.class, DynamicBodyComponent.class)
         .getEntries()
         .forEach(view -> {
           MovingPlatformComponent movingPlatformComponent = view.c1();
@@ -282,7 +282,7 @@ public class SimplePlatformerGame extends Sola {
 
     @Override
     public void update(World world, float deltaTime) {
-      world.createView().of(GlassComponent.class)
+      world.view().of(GlassComponent.class)
         .getEntries()
         .forEach(view -> view.entity().getComponent(BlendModeComponent.class).setBlendFunction(BlendMode.NO_BLENDING));
 
@@ -294,7 +294,7 @@ public class SimplePlatformerGame extends Sola {
   private class PlayerSystem extends EcsSystem {
     @Override
     public void update(World world, float deltaTime) {
-      world.createView().of(PlayerComponent.class, DynamicBodyComponent.class)
+      world.view().of(PlayerComponent.class, DynamicBodyComponent.class)
         .getEntries()
         .forEach(view -> {
           DynamicBodyComponent dynamicBodyComponent = view.c2();

@@ -69,7 +69,7 @@ public class DebugGraphicsModule extends SolaEntityGraphicsModule<View2Entry<Col
 
   @Override
   public View<View2Entry<ColliderComponent, TransformComponent>> getViewToRender(World world) {
-    return world.createView().of(ColliderComponent.class, TransformComponent.class);
+    return world.view().of(ColliderComponent.class, TransformComponent.class);
   }
 
   @Override

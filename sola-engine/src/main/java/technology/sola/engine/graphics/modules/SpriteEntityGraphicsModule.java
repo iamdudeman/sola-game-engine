@@ -33,7 +33,7 @@ public class SpriteEntityGraphicsModule extends SolaEntityGraphicsModule<View2En
 
   @Override
   public View<View2Entry<SpriteComponent, TransformComponent>> getViewToRender(World world) {
-    return world.createView().of(SpriteComponent.class, TransformComponent.class);
+    return world.view().of(SpriteComponent.class, TransformComponent.class);
   }
 
   @Override

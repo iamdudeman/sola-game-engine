@@ -19,7 +19,7 @@ import technology.sola.math.linear.Matrix3D;
 public class ParticleEmitterEntityGraphicsModule extends SolaEntityGraphicsModule<View2Entry<ParticleEmitterComponent, TransformComponent>> {
   @Override
   public View<View2Entry<ParticleEmitterComponent, TransformComponent>> getViewToRender(World world) {
-    return world.createView().of(ParticleEmitterComponent.class, TransformComponent.class);
+    return world.view().of(ParticleEmitterComponent.class, TransformComponent.class);
   }
 
   @Override
