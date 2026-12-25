@@ -163,7 +163,7 @@ public class ServerMain {
         }
 
         newPlayerIds.forEach(playerId -> {
-          solaEcs.getWorld().createEntity(
+          solaEcs.getWorld().restoreEntity(
             playerId,
             "player-" + playerId,
             new TransformComponent(400, 400, 25),
