@@ -71,7 +71,7 @@ public class PlayerInputSystem extends EcsSystem {
       var touchPoint = touch != null && touch.phase() == TouchPhase.BEGAN ? new Vector2D(touch.x(), touch.y()) : null;
       Vector2D worldMousePosition = solaGraphics.screenToWorldCoordinate(touchPoint == null ? mouseInput.getMousePosition() : touchPoint);
 
-      var entries = world.createView().of(TransformComponent.class, MinesweeperSquareComponent.class).getEntries();
+      var entries = world.view().of(TransformComponent.class, MinesweeperSquareComponent.class).getEntries();
 
       for (var entry : entries) {
         Vector2D translate = entry.c1().getTranslate();

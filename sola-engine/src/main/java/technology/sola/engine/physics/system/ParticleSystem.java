@@ -21,7 +21,7 @@ public class ParticleSystem extends EcsSystem {
 
   @Override
   public void update(World world, float delta) {
-    for (var entry : world.createView().of(ParticleEmitterComponent.class, TransformComponent.class).getEntries()) {
+    for (var entry : world.view().of(ParticleEmitterComponent.class, TransformComponent.class).getEntries()) {
       // update existing ones
       ParticleEmitterComponent particleEmitterComponent = entry.c1();
       var particleIter = particleEmitterComponent.emittedParticleIterator();
