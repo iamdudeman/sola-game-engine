@@ -130,15 +130,15 @@ loadScripts(document, 'script');</script>
 <div class="block">Appends or prepends a <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link"><code>List</code></a> of <a href="ConditionalStyle.html" title="class in technology.sola.engine.graphics.gui.style"><code>ConditionalStyle</code></a>s to the current list of styles.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>&lt;R&gt;&nbsp;@Nullable R</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getPropertyValue(java.util.function.Function)" class="member-name-link">getPropertyValue</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="StyleContainer.html" title="type parameter in StyleContainer">Style</a>,<wbr>@Nullable R&gt;&nbsp;propertySupplier)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getPropertyValue(java.util.function.Function)" class="member-name-link">getPropertyValue</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;? super <a href="StyleContainer.html" title="type parameter in StyleContainer">Style</a>,<wbr>@Nullable R&gt;&nbsp;propertySupplier)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Gets the computer property value based on the <a href="ConditionalStyle.html" title="class in technology.sola.engine.graphics.gui.style"><code>ConditionalStyle</code></a>s currently applied to the <a href="../GuiElement.html" title="class in technology.sola.engine.graphics.gui"><code>GuiElement</code></a>.</div>
+<div class="block">Gets the computed property value based on the <a href="ConditionalStyle.html" title="class in technology.sola.engine.graphics.gui.style"><code>ConditionalStyle</code></a>s currently applied to the <a href="../GuiElement.html" title="class in technology.sola.engine.graphics.gui"><code>GuiElement</code></a>.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>&lt;R&gt;&nbsp;@Nullable R</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getPropertyValue(java.util.function.Function,R)" class="member-name-link">getPropertyValue</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="StyleContainer.html" title="type parameter in StyleContainer">Style</a>,<wbr>@Nullable R&gt;&nbsp;propertySupplier,
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getPropertyValue(java.util.function.Function,R)" class="member-name-link">getPropertyValue</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;? super <a href="StyleContainer.html" title="type parameter in StyleContainer">Style</a>,<wbr>@Nullable R&gt;&nbsp;propertySupplier,
  @Nullable R&nbsp;defaultValue)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Gets the computer property value based on the <a href="ConditionalStyle.html" title="class in technology.sola.engine.graphics.gui.style"><code>ConditionalStyle</code></a>s currently applied to the <a href="../GuiElement.html" title="class in technology.sola.engine.graphics.gui"><code>GuiElement</code></a>.</div>
+<div class="block">Gets the computed property value based on the <a href="ConditionalStyle.html" title="class in technology.sola.engine.graphics.gui.style"><code>ConditionalStyle</code></a>s currently applied to the <a href="../GuiElement.html" title="class in technology.sola.engine.graphics.gui"><code>GuiElement</code></a>.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hasActiveCondition()" class="member-name-link">hasActiveCondition</a>()</code></div>
@@ -264,50 +264,42 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="getPropertyValue(java.util.function.Function)">
 <h3>getPropertyValue</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="type-parameters">&lt;R&gt;</span>&nbsp;<span class="return-type">@Nullable R</span>&nbsp;<span class="element-name">getPropertyValue</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="StyleContainer.html" title="type parameter in StyleContainer">Style</a>,<wbr>@Nullable R&gt;&nbsp;propertySupplier)</span></div>
-<div class="block">Gets the computer property value based on the <a href="ConditionalStyle.html" title="class in technology.sola.engine.graphics.gui.style"><code>ConditionalStyle</code></a>s currently applied to the <a href="../GuiElement.html" title="class in technology.sola.engine.graphics.gui"><code>GuiElement</code></a>.
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="type-parameters">&lt;R&gt;</span>&nbsp;<span class="return-type">@Nullable R</span>&nbsp;<span class="element-name">getPropertyValue</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;? super <a href="StyleContainer.html" title="type parameter in StyleContainer">Style</a>,<wbr>@Nullable R&gt;&nbsp;propertySupplier)</span></div>
+<div class="block">Gets the computed property value based on the <a href="ConditionalStyle.html" title="class in technology.sola.engine.graphics.gui.style"><code>ConditionalStyle</code></a>s currently applied to the <a href="../GuiElement.html" title="class in technology.sola.engine.graphics.gui"><code>GuiElement</code></a>.
  If no value is present in any of the styles then null is returned.</div>
 <dl class="notes">
 <dt>Type Parameters:</dt>
 <dd><code>R</code> - the return value type</dd>
 <dt>Parameters:</dt>
-<dd><code>propertySupplier</code> - the method that supplies the property from <a href="BaseStyles.html" title="class in technology.sola.engine.graphics.gui.style"><code>BaseStyles</code></a> classes</dd>
+<dd><code>propertySupplier</code> - the <a href="StyleProperty.html" title="class in technology.sola.engine.graphics.gui.style"><code>StyleProperty</code></a> (ex. <a href="BaseStyles.html#VISIBILITY"><code>BaseStyles.VISIBILITY</code></a>) to get the value of</dd>
 <dt>Returns:</dt>
 <dd>the calculated style or null</dd>
+<dt>See Also:</dt>
+<dd>
+<ul class="see-list-long">
+<li><a href="#getPropertyValue(java.util.function.Function,R)"><code>getPropertyValue(Function, Object)</code></a></li>
+</ul>
+</dd>
 </dl>
 </section>
 </li>
 <li>
 <section class="detail" id="getPropertyValue(java.util.function.Function,R)">
 <h3 id="getPropertyValue(java.util.function.Function,java.lang.Object)">getPropertyValue</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="type-parameters">&lt;R&gt;</span>&nbsp;<span class="return-type">@Nullable R</span>&nbsp;<span class="element-name">getPropertyValue</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="StyleContainer.html" title="type parameter in StyleContainer">Style</a>,<wbr>@Nullable R&gt;&nbsp;propertySupplier,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="type-parameters">&lt;R&gt;</span>&nbsp;<span class="return-type">@Nullable R</span>&nbsp;<span class="element-name">getPropertyValue</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;? super <a href="StyleContainer.html" title="type parameter in StyleContainer">Style</a>,<wbr>@Nullable R&gt;&nbsp;propertySupplier,
  @Nullable R&nbsp;defaultValue)</span></div>
-<div class="block">Gets the computer property value based on the <a href="ConditionalStyle.html" title="class in technology.sola.engine.graphics.gui.style"><code>ConditionalStyle</code></a>s currently applied to the <a href="../GuiElement.html" title="class in technology.sola.engine.graphics.gui"><code>GuiElement</code></a>.
- If no value is present in any of the styles then the default value is returned.</div>
+<div class="block">Gets the computed property value based on the <a href="ConditionalStyle.html" title="class in technology.sola.engine.graphics.gui.style"><code>ConditionalStyle</code></a>s currently applied to the <a href="../GuiElement.html" title="class in technology.sola.engine.graphics.gui"><code>GuiElement</code></a>.
+ If no value is present in any of the styles then the default value is returned. <a href="property/MergeableProperty.html" title="interface in technology.sola.engine.graphics.gui.style.property"><code>MergeableProperty</code></a> values
+ defined in multiple styles (and the default value) will be merged based on their
+ <a href="property/MergeableProperty.html#mergeWith(P)"><code>MergeableProperty.mergeWith(MergeableProperty)</code></a> definition.
+ <p>
+ Computed values are only cached for <a href="StyleProperty.html" title="class in technology.sola.engine.graphics.gui.style"><code>StyleProperty</code></a> instances. Any other function, such as a method reference,
+ is recalculated every time since it is not guaranteed to be the same instance for each evaluation.</div>
 <dl class="notes">
 <dt>Type Parameters:</dt>
 <dd><code>R</code> - the return value type</dd>
 <dt>Parameters:</dt>
-<dd><code>propertySupplier</code> - the method that supplies the property from <a href="BaseStyles.html" title="class in technology.sola.engine.graphics.gui.style"><code>BaseStyles</code></a> classes</dd>
-<dd><code>defaultValue</code> - the default value to return if no style provides a value</dd>
-<dt>Returns:</dt>
-<dd>the calculated style or default value</dd>
-</dl>
-</section>
-</li>
-<li>
-<section class="detail" id="getPropertyValue(java.util.function.Function,R)">
-<h3 id="getPropertyValue(java.util.function.Function,technology.sola.engine.graphics.gui.style.property.MergeableProperty)">getPropertyValue</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="type-parameters">&lt;R extends <a href="property/MergeableProperty.html" title="interface in technology.sola.engine.graphics.gui.style.property">MergeableProperty</a>&lt;R&gt;&gt;</span>&nbsp;<span class="return-type">@Nullable R</span>&nbsp;<span class="element-name">getPropertyValue</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="StyleContainer.html" title="type parameter in StyleContainer">Style</a>,<wbr>@Nullable R&gt;&nbsp;propertySupplier,
- @Nullable R&nbsp;defaultValue)</span></div>
-<div class="block">Gets the computer property value based on the <a href="ConditionalStyle.html" title="class in technology.sola.engine.graphics.gui.style"><code>ConditionalStyle</code></a>s currently applied to the <a href="../GuiElement.html" title="class in technology.sola.engine.graphics.gui"><code>GuiElement</code></a>.
- If no value is present in any of the styles then the default value is returned. Properties defined in multiple
- styles will be merged based on their <a href="property/MergeableProperty.html#mergeWith(P)"><code>MergeableProperty.mergeWith(MergeableProperty)</code></a> definition.</div>
-<dl class="notes">
-<dt>Type Parameters:</dt>
-<dd><code>R</code> - the return value type</dd>
-<dt>Parameters:</dt>
-<dd><code>propertySupplier</code> - the method that supplies the property from <a href="BaseStyles.html" title="class in technology.sola.engine.graphics.gui.style"><code>BaseStyles</code></a> classes</dd>
+<dd><code>propertySupplier</code> - the <a href="StyleProperty.html" title="class in technology.sola.engine.graphics.gui.style"><code>StyleProperty</code></a> (ex. <a href="BaseStyles.html#VISIBILITY"><code>BaseStyles.VISIBILITY</code></a>) to get the value of</dd>
 <dd><code>defaultValue</code> - the default value to return if no style provides a value</dd>
 <dt>Returns:</dt>
 <dd>the calculated style or default value</dd>
