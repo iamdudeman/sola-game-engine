@@ -14,6 +14,43 @@
         * callback added while `setAsset` is notifying subscribers might never run (ex. image or gui document never appears)
         * could also cause a `ConcurrentModificationException` in `setAsset`
     * fix: guard `asset` and `onLoadSubscribers` with the same lock, but run callbacks outside of it
+* Entity parenting: `TransformComponent`
+    * physics moves parented entities every update even with zero velocity
+        * `PhysicsSystem` reads world position (`getTranslate`) but writes it back as local position
+        * child at x=11 with parent at x=10 went to 21, 31, 41 over 3 updates
+        * (needs reproduced) same pattern in `ImpulseCollisionResolutionSystem#adjustForSinking` and `TransformAnimatorComponent`
+    * `NullPointerException` from `getX`, `getY` and scale getters after the parent is destroyed
+    * scale of grandparents is ignored since `getScaleX` and `getScaleY` use the parent's own scale only
+    * `TransformComponent.Mapper` loses parenting on save/load
+        * parent id is not written and world values are saved as local ones
+* Physics: negative scale (flipped sprite) with a collider throws `IllegalArgumentException` from `Rectangle`
+    * reproduced with `ColliderShapeAABB`, the circle and sprite shapes also need checked
+* Physics: circles with the same center never separate because the collision normal is zero
+* Lighting: `ScreenSpaceLightMapGraphicsModule` ignores the camera, but lights should follow their entities
+    * camera moved by 100 left the light drawn at x=150 instead of x=50
+    * camera scale likely needs applied to radius and offset as well
+* Input: `TouchInput`
+    * finger held still is no longer an active touch after one frame
+    * touch id of 10 or more throws `ArrayIndexOutOfBoundsException` (browser passes the raw touch identifier)
+    * touch that begins and ends between two updates never reports `ENDED`
+* Input: (needs reproduced) Android second finger press and release use the position of the first finger
+    * `AndroidSolaPlatform#emitTouchEvent` calls `event.getX()` and `event.getY()` without the pointer index
+* Input: key press and release between two updates is lost (likely the same for mouse buttons)
+* Assets: (needs reproduced) `AssetLoaderProvider#loadAssetsFromAssetList` never registers `imageAssets`
+* Assets: (needs reproduced) `BulkAssetLoader` is not thread safe
+    * completion could run twice since the count is read outside of the synchronized increment
+    * `BulkAssetHandle#onComplete` could lose callbacks (similar to `AssetHandle`)
+* Assets: `SpriteSheet#getSprite` returns `null` for an unknown id (not marked `@Nullable`) and the sprite then looks like it is still loading
+* Rendering: `Renderer#drawString` with an `AffineTransform`
+    * gaps between letters grow (0, 10, 30, 60, 100) and the caller's transform is modified
+* Rendering: `SolaMath#fastRound` is wrong for negative numbers (-1.6 -> -1), so drawing can be a pixel off at left and top edges
+* Rendering: `Color#shade` resets alpha to 255 (likely the same for `Color#tint`)
+* Animation: `SpriteAnimatorComponent`
+    * `playAnimation` with an unknown id throws an unhelpful `NullPointerException`
+    * leftover frame time is dropped so animations can run slow (90ms frames at 60 updates per second are 10% slow)
+* Animation: `TransformAnimatorComponent` with a duration of 0 never applies the end values
+* Game loop: (needs reproduced) `isRunning` and `isPaused` are not `volatile` but are used from multiple threads
+* Input: (needs reproduced) state is written on the UI thread and read on the game thread without synchronization
 
 ### Low-priority bugs
 
@@ -32,6 +69,16 @@
 * `GuiElement` public API
     * document that `findElementsByType` ignores subclasses (`GuiTheme` uses it)
     * `isActive()` is a getter that can change state and trigger a new layout
+* Rendering performance
+    * `ScreenSpaceLightMapGraphicsModule` allocates ~7.5 MB per frame at 800x600 (~5ms with one light), reuse the buffers
+    * `Layer#add` walks the list for every item (5,000 items: ~10ms, 20,000 items: ~154ms)
+        * append and then sort once when drawing (needs to be a stable sort)
+    * `fillRect` draws one pixel at a time by column (800x600: ~0.23ms vs ~0.014ms for `clear`), fill opaque rectangles by row
+    * `SolaImage#resize` builds a `String` cache key on every call
+    * `Color#of` cache has no size limit
+* Game loop has no limit on catch-up updates (3 second stall -> 180 updates before the next render)
+* Remove `QuadTreeNode#remove` since the engine never uses it
+    * it can miss entities and after a split it can loop until out of memory
 
 -----------------------------------------------------------------------------------------------------------------------
 
