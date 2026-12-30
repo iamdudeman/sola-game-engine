@@ -4,12 +4,18 @@ import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 import technology.sola.engine.graphics.Color;
 import technology.sola.engine.graphics.gui.elements.TextStyles;
+import technology.sola.engine.graphics.gui.style.StyleProperty;
 
 /**
  * TextInputStyles extends {@link TextStyles} properties adding in extra properties for text input.
  */
 @NullMarked
 public class TextInputStyles extends TextStyles {
+  /**
+   * Property key for {@link TextInputStyles#placeholderColor()}.
+   */
+  public static final StyleProperty<TextInputStyles, Color> PLACEHOLDER_COLOR = new StyleProperty<>(TextInputStyles::placeholderColor);
+
   @Nullable
   private final Color placeholderColor;
 

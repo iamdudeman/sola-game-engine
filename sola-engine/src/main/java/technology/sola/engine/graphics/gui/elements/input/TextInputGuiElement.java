@@ -95,15 +95,15 @@ public class TextInputGuiElement extends BaseInputGuiElement<TextInputStyles, Te
 
   @Override
   public void renderContent(Renderer renderer) {
-    Color textColor = styles().getPropertyValue(TextStyles::textColor, DefaultStyleValues.TEXT_COLOR);
+    Color textColor = styles().getPropertyValue(TextStyles.TEXT_COLOR, DefaultStyleValues.TEXT_COLOR);
     renderer.setFont(font);
 
     // Use placeholder color if present
     if (value.isEmpty() && !placeholder.isEmpty()) {
-      textColor = styles().getPropertyValue(TextInputStyles::placeholderColor, textColor);
+      textColor = styles().getPropertyValue(TextInputStyles.PLACEHOLDER_COLOR, textColor);
     }
 
-    var textAlignment = styleContainer.getPropertyValue(TextStyles::textAlignment, DefaultStyleValues.TEXT_ALIGNMENT);
+    var textAlignment = styleContainer.getPropertyValue(TextStyles.TEXT_ALIGNMENT, DefaultStyleValues.TEXT_ALIGNMENT);
 
     if (textRenderDetails != null) {
       TextRenderUtils.renderLines(renderer, textRenderDetails, textAlignment, contentBounds, textColor);
@@ -244,7 +244,7 @@ public class TextInputGuiElement extends BaseInputGuiElement<TextInputStyles, Te
   }
 
   private void checkAndHandleAssetIdChange() {
-    String fontAssetId = styles().getPropertyValue(TextStyles::fontAssetId, DefaultStyleValues.FONT_ASSET_ID);
+    String fontAssetId = styles().getPropertyValue(TextStyles.FONT_ASSET_ID, DefaultStyleValues.FONT_ASSET_ID);
 
     if (!fontAssetId.equals(currentFontId)) {
       var fontAssetHandle = getAssetLoaderProvider().get(Font.class).get(fontAssetId);

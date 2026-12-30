@@ -18,7 +18,7 @@ import java.util.function.Function;
  */
 @NullMarked
 public class StyleContainer<Style extends BaseStyles> {
-  private final Map<Function<Style, ?>, @Nullable Object> computedCache = new HashMap<>();
+  private final Map<StyleProperty<?, ?>, ComputedValue> computedCache = new HashMap<>();
   private final GuiElement<Style, ?> guiElement;
   private List<ConditionalStyle<Style>> conditionalStyles;
   private boolean[] conditionsArray;
@@ -136,82 +136,46 @@ public class StyleContainer<Style extends BaseStyles> {
   }
 
   /**
-   * Gets the computer property value based on the {@link ConditionalStyle}s currently applied to the {@link GuiElement}.
+   * Gets the computed property value based on the {@link ConditionalStyle}s currently applied to the {@link GuiElement}.
    * If no value is present in any of the styles then null is returned.
    *
-   * @param propertySupplier the method that supplies the property from {@link BaseStyles} classes
+   * @param propertySupplier the {@link StyleProperty} (ex. {@link BaseStyles#VISIBILITY}) to get the value of
    * @param <R>              the return value type
    * @return the calculated style or null
+   * @see StyleContainer#getPropertyValue(Function, Object)
    */
-  public <R> @Nullable R getPropertyValue(Function<Style, @Nullable R> propertySupplier) {
+  public <R> @Nullable R getPropertyValue(Function<? super Style, @Nullable R> propertySupplier) {
     return getPropertyValue(propertySupplier, null);
   }
 
   /**
-   * Gets the computer property value based on the {@link ConditionalStyle}s currently applied to the {@link GuiElement}.
-   * If no value is present in any of the styles then the default value is returned.
+   * Gets the computed property value based on the {@link ConditionalStyle}s currently applied to the {@link GuiElement}.
+   * If no value is present in any of the styles then the default value is returned. {@link MergeableProperty} values
+   * defined in multiple styles (and the default value) will be merged based on their
+   * {@link MergeableProperty#mergeWith(MergeableProperty)} definition.
+   * <p>
+   * Computed values are only cached for {@link StyleProperty} instances. Any other function, such as a method reference,
+   * is recalculated every time since it is not guaranteed to be the same instance for each evaluation.
    *
-   * @param propertySupplier the method that supplies the property from {@link BaseStyles} classes
+   * @param propertySupplier the {@link StyleProperty} (ex. {@link BaseStyles#VISIBILITY}) to get the value of
    * @param defaultValue     the default value to return if no style provides a value
    * @param <R>              the return value type
    * @return the calculated style or default value
    */
   @SuppressWarnings("unchecked")
-  public <R> @Nullable R getPropertyValue(Function<Style, @Nullable R> propertySupplier, @Nullable R defaultValue) {
-    if (computedCache.containsKey(propertySupplier)) {
-      return (R) computedCache.get(propertySupplier);
+  public <R> @Nullable R getPropertyValue(Function<? super Style, @Nullable R> propertySupplier, @Nullable R defaultValue) {
+    if (!(propertySupplier instanceof StyleProperty<?, ?> styleProperty)) {
+      return merge(defaultValue, computeValue(propertySupplier));
     }
 
-    R value = defaultValue;
+    ComputedValue computedValue = computedCache.get(styleProperty);
 
-    for (var conditionalStyle : conditionalStyles) {
-      if (conditionalStyle.condition().apply(guiElement)) {
-        R tempValue = propertySupplier.apply(conditionalStyle.style());
-
-        if (tempValue != null) {
-          value = tempValue;
-        }
-      }
+    if (computedValue == null) {
+      computedValue = new ComputedValue(computeValue(propertySupplier));
+      computedCache.put(styleProperty, computedValue);
     }
 
-    computedCache.put(propertySupplier, value);
-
-    return value;
-  }
-
-  /**
-   * Gets the computer property value based on the {@link ConditionalStyle}s currently applied to the {@link GuiElement}.
-   * If no value is present in any of the styles then the default value is returned. Properties defined in multiple
-   * styles will be merged based on their {@link MergeableProperty#mergeWith(MergeableProperty)} definition.
-   *
-   * @param propertySupplier the method that supplies the property from {@link BaseStyles} classes
-   * @param defaultValue     the default value to return if no style provides a value
-   * @param <R>              the return value type
-   * @return the calculated style or default value
-   */
-  @SuppressWarnings("unchecked")
-  public <R extends MergeableProperty<R>> @Nullable R getPropertyValue(Function<Style, @Nullable R> propertySupplier, @Nullable R defaultValue) {
-    if (computedCache.containsKey(propertySupplier)) {
-      return (R) computedCache.get(propertySupplier);
-    }
-
-    R value = defaultValue;
-
-    for (var conditionalStyle : conditionalStyles) {
-      if (conditionalStyle.condition().apply(guiElement)) {
-        R tempValue = propertySupplier.apply(conditionalStyle.style());
-
-        if (value == null) {
-          value = tempValue;
-        } else {
-          value = value.mergeWith(tempValue);
-        }
-      }
-    }
-
-    computedCache.put(propertySupplier, value);
-
-    return value;
+    return (R) computedValue.withDefault(defaultValue);
   }
 
   /**
@@ -239,6 +203,59 @@ public class StyleContainer<Style extends BaseStyles> {
       if (conditionalStyle.isActiveStyle()) {
         hasActiveCondition = true;
       }
+    }
+  }
+
+  private <R> @Nullable R computeValue(Function<? super Style, @Nullable R> propertySupplier) {
+    R value = null;
+
+    for (var conditionalStyle : conditionalStyles) {
+      if (conditionalStyle.condition().apply(guiElement)) {
+        value = merge(value, propertySupplier.apply(conditionalStyle.style()));
+      }
+    }
+
+    return value;
+  }
+
+  @SuppressWarnings({"unchecked", "rawtypes"})
+  private static <R> @Nullable R merge(@Nullable R base, @Nullable R override) {
+    if (override == null) {
+      return base;
+    }
+
+    if (base instanceof MergeableProperty mergeableBase) {
+      return (R) mergeableBase.mergeWith((MergeableProperty) override);
+    }
+
+    return override;
+  }
+
+  /**
+   * The same property can be requested with different default values, so the value from the styles is stored separately
+   * from the result of applying the most recent default value.
+   */
+  private static class ComputedValue {
+    @Nullable
+    private final Object styleValue;
+    @Nullable
+    private Object defaultValue;
+    @Nullable
+    private Object result;
+
+    ComputedValue(@Nullable Object styleValue) {
+      this.styleValue = styleValue;
+      this.result = styleValue;
+    }
+
+    @Nullable
+    Object withDefault(@Nullable Object defaultValue) {
+      if (this.defaultValue != defaultValue) {
+        this.defaultValue = defaultValue;
+        result = merge(defaultValue, styleValue);
+      }
+
+      return result;
     }
   }
 }

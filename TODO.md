@@ -2,13 +2,6 @@
 
 ## Known Bugs List
 
-* Gui: `StyleContainer` computed style cache leaks on browser platform
-    * cache is keyed by method reference (ex. `BaseStyles::visibility`), but TeaVM creates a new instance per evaluation
-        * cache never hits and grows until a style change clears it (1000 `isVisible()` calls -> 1000 entries, JVM has 1)
-        * still happens after updating to teavm 0.17.1, so it needs to be fixed in the engine (or contributed to teavm)
-    * fix: use `static final` property keys (like the conditions in `ConditionalStyle`)
-        * `getPropertyValue` needs to accept `Function<? super Style, ...>`
-        * public API impact: external callers passing method references would still leak
 * Assets: (needs reproduced) `AssetHandle` is not thread safe so `executeWhenLoaded` callbacks could be lost
     * assets load on separate threads and `setAsset` is `synchronized`, but `executeWhenLoaded` is not
         * callback added while `setAsset` is notifying subscribers might never run (ex. image or gui document never appears)

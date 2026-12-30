@@ -11,6 +11,51 @@ import technology.sola.engine.graphics.gui.style.property.*;
  */
 @NullMarked
 public class BaseStyles {
+  /**
+   * Property key for {@link BaseStyles#background()}.
+   */
+  public static final StyleProperty<BaseStyles, Background> BACKGROUND = new StyleProperty<>(BaseStyles::background);
+  /**
+   * Property key for {@link BaseStyles#border()}.
+   */
+  public static final StyleProperty<BaseStyles, Border> BORDER = new StyleProperty<>(BaseStyles::border);
+  /**
+   * Property key for {@link BaseStyles#padding()}.
+   */
+  public static final StyleProperty<BaseStyles, Padding> PADDING = new StyleProperty<>(BaseStyles::padding);
+  /**
+   * Property key for {@link BaseStyles#width()}.
+   */
+  public static final StyleProperty<BaseStyles, StyleValue> WIDTH = new StyleProperty<>(BaseStyles::width);
+  /**
+   * Property key for {@link BaseStyles#height()}.
+   */
+  public static final StyleProperty<BaseStyles, StyleValue> HEIGHT = new StyleProperty<>(BaseStyles::height);
+  /**
+   * Property key for {@link BaseStyles#gap()}.
+   */
+  public static final StyleProperty<BaseStyles, Integer> GAP = new StyleProperty<>(BaseStyles::gap);
+  /**
+   * Property key for {@link BaseStyles#direction()}.
+   */
+  public static final StyleProperty<BaseStyles, Direction> DIRECTION = new StyleProperty<>(BaseStyles::direction);
+  /**
+   * Property key for {@link BaseStyles#mainAxisChildren()}.
+   */
+  public static final StyleProperty<BaseStyles, MainAxisChildren> MAIN_AXIS_CHILDREN = new StyleProperty<>(BaseStyles::mainAxisChildren);
+  /**
+   * Property key for {@link BaseStyles#crossAxisChildren()}.
+   */
+  public static final StyleProperty<BaseStyles, CrossAxisChildren> CROSS_AXIS_CHILDREN = new StyleProperty<>(BaseStyles::crossAxisChildren);
+  /**
+   * Property key for {@link BaseStyles#position()}.
+   */
+  public static final StyleProperty<BaseStyles, Position> POSITION = new StyleProperty<>(BaseStyles::position);
+  /**
+   * Property key for {@link BaseStyles#visibility()}.
+   */
+  public static final StyleProperty<BaseStyles, Visibility> VISIBILITY = new StyleProperty<>(BaseStyles::visibility);
+
   @Nullable
   private final Background background;
   @Nullable

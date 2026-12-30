@@ -133,7 +133,7 @@ public abstract class GuiElement<Style extends BaseStyles, ElementType extends G
    * @param renderer the {@link Renderer} instance
    */
   public void render(Renderer renderer) {
-    if (styleContainer.getPropertyValue(BaseStyles::visibility, DefaultStyleValues.VISIBILITY) != Visibility.VISIBLE) {
+    if (styleContainer.getPropertyValue(BaseStyles.VISIBILITY, DefaultStyleValues.VISIBILITY) != Visibility.VISIBLE) {
       return;
     }
 
@@ -142,14 +142,14 @@ public abstract class GuiElement<Style extends BaseStyles, ElementType extends G
     int width = bounds.width();
     int height = bounds.height();
 
-    Background background = styleContainer.getPropertyValue(BaseStyles::background);
+    Background background = styleContainer.getPropertyValue(BaseStyles.BACKGROUND);
 
     if (background != null && background.color() != null) {
       renderer.fillRect(x, y, width, height, background.color());
     }
 
     // border
-    Border border = styleContainer.getPropertyValue(BaseStyles::border, DefaultStyleValues.BORDER);
+    Border border = styleContainer.getPropertyValue(BaseStyles.BORDER, DefaultStyleValues.BORDER);
 
     // checking any border size for now since they will all be 0 or 1
     if (border.bottom() > 0) {
@@ -454,7 +454,7 @@ public abstract class GuiElement<Style extends BaseStyles, ElementType extends G
    * @return true if this element is visible
    */
   public boolean isVisible() {
-    if (styleContainer.getPropertyValue(BaseStyles::visibility, DefaultStyleValues.VISIBILITY) != Visibility.VISIBLE) {
+    if (styleContainer.getPropertyValue(BaseStyles.VISIBILITY, DefaultStyleValues.VISIBILITY) != Visibility.VISIBLE) {
       return false;
     }
 
@@ -653,8 +653,8 @@ public abstract class GuiElement<Style extends BaseStyles, ElementType extends G
   void setBounds(GuiElementBounds bounds) {
     this.bounds = bounds;
 
-    Border border = styleContainer.getPropertyValue(BaseStyles::border, DefaultStyleValues.BORDER);
-    Padding padding = styleContainer.getPropertyValue(BaseStyles::padding, DefaultStyleValues.PADDING);
+    Border border = styleContainer.getPropertyValue(BaseStyles.BORDER, DefaultStyleValues.BORDER);
+    Padding padding = styleContainer.getPropertyValue(BaseStyles.PADDING, DefaultStyleValues.PADDING);
 
     this.contentBounds = new GuiElementBounds(
       bounds.x() + border.left() + padding.left(),
@@ -693,7 +693,7 @@ public abstract class GuiElement<Style extends BaseStyles, ElementType extends G
 
   void recalculateLayout() {
     if (isLayoutChanged()) {
-      Visibility visibility = styles().getPropertyValue(BaseStyles::visibility, DefaultStyleValues.VISIBILITY);
+      Visibility visibility = styles().getPropertyValue(BaseStyles.VISIBILITY, DefaultStyleValues.VISIBILITY);
 
       if (visibility != Visibility.VISIBLE) {
         clearInteractionState();
@@ -755,8 +755,8 @@ public abstract class GuiElement<Style extends BaseStyles, ElementType extends G
   private void setContentBounds(GuiElementBounds contentBounds) {
     this.contentBounds = contentBounds;
 
-    Border border = styleContainer.getPropertyValue(BaseStyles::border, DefaultStyleValues.BORDER);
-    Padding padding = styleContainer.getPropertyValue(BaseStyles::padding, DefaultStyleValues.PADDING);
+    Border border = styleContainer.getPropertyValue(BaseStyles.BORDER, DefaultStyleValues.BORDER);
+    Padding padding = styleContainer.getPropertyValue(BaseStyles.PADDING, DefaultStyleValues.PADDING);
 
     this.bounds = new GuiElementBounds(
       contentBounds.x() - border.left() - padding.left(),
