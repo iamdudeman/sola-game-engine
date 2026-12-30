@@ -5,6 +5,7 @@
 * Gui: `StyleContainer` computed style cache leaks on browser platform
     * cache is keyed by method reference (ex. `BaseStyles::visibility`), but TeaVM creates a new instance per evaluation
         * cache never hits and grows until a style change clears it (1000 `isVisible()` calls -> 1000 entries, JVM has 1)
+        * still happens after updating to teavm 0.17.1, so it needs to be fixed in the engine (or contributed to teavm)
     * fix: use `static final` property keys (like the conditions in `ConditionalStyle`)
         * `getPropertyValue` needs to accept `Function<? super Style, ...>`
         * public API impact: external callers passing method references would still leak
@@ -51,10 +52,8 @@
     * consider adding a "max particles" option if performance is a concern
 * support mp3 on `SwingSolaPlatform`
 * research possible benefits of updating to Java 21
-    * teavm 0.9.0 has support now
     * Android does not have support yet (https://developer.android.com/build/jdks)
 * research possible benefits of updating to Java 25
-    * teavm 0.13 has support now
     * Android does not have support yet (https://developer.android.com/build/jdks)
 * Consider adding rotation to TransformComponent
     * Would need to update rendering stuff

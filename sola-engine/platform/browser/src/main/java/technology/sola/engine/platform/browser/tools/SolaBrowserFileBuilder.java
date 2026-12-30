@@ -2,6 +2,7 @@ package technology.sola.engine.platform.browser.tools;
 
 import org.jspecify.annotations.NullMarked;
 import org.teavm.backend.javascript.JSModuleType;
+import org.teavm.diagnostics.ProblemSeverity;
 import org.teavm.tooling.TeaVMTargetType;
 import org.teavm.tooling.builder.BuildException;
 import org.teavm.tooling.builder.BuildResult;
@@ -12,7 +13,7 @@ import technology.sola.engine.platform.browser.javascript.JsCanvasUtils;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
-import java.util.Arrays;
+import java.util.List;
 
 /**
  * SolaBrowserFileBuilder is a wrapper around {@link org.teavm.vm.TeaVM} for generating the "sola.js" bundle for a
@@ -76,6 +77,8 @@ public class SolaBrowserFileBuilder {
     buildStrategy.setObfuscated(obfuscate);
 
     // Non-configurable
+    // TeaVM only searches these entries, so include everything this process was started with (game, engine, TeaVM classlib)
+    buildStrategy.setClassPathEntries(List.of(System.getProperty("java.class.path").split(File.pathSeparator)));
     buildStrategy.setEntryPointName("main");
     buildStrategy.setTargetFileName(OUTPUT_FILE_JS);
     buildStrategy.setTargetDirectory(buildDirectory);
@@ -97,16 +100,14 @@ public class SolaBrowserFileBuilder {
       throw new RuntimeException(ex);
     }
 
-    if (!buildResult.getProblems().getSevereProblems().isEmpty()) {
-      buildResult.getProblems().getSevereProblems().forEach(problem -> {
-        if (problem.getParams() != null && problem.getParams().length > 0) {
-          System.out.print(problem.getText() + " ");
-          System.out.println(Arrays.toString(problem.getParams()));
-        } else {
-          System.out.println(problem.getText());
-        }
+    var severeProblems = buildResult.getProblems().stream()
+      .filter(problem -> problem.getSeverity() == ProblemSeverity.ERROR)
+      .toList();
 
-        System.out.println(problem.getLocation().getSourceLocation());
+    if (!severeProblems.isEmpty()) {
+      severeProblems.forEach(problem -> {
+        System.out.println(problem.getText());
+        System.out.println(problem.getStackTrace());
       });
 
       throw new RuntimeException("Build failed");
