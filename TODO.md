@@ -8,28 +8,14 @@
     * fix: use `static final` property keys (like the conditions in `ConditionalStyle`)
         * `getPropertyValue` needs to accept `Function<? super Style, ...>`
         * public API impact: external callers passing method references would still leak
-* Gui: `ConcurrentModificationException` when children are changed inside a mouse or touch event listener
-    * ex. button `onAction` that removes itself or calls `clearChildren()` on its parent
-    * fix: iterate a snapshot in `GuiElement` `onMousePressed`, `onMouseReleased`, `onMouseMoved` and `onTouch` (or use `CopyOnWriteArrayList`)
-* Gui: `Visibility.NONE` element with nested children causes a full layout every frame
-    * `LayoutUtil#rebuildLayout` only clears `isLayoutChanged` for the hidden element and not its descendants
-    * fix: call `clearChildLayoutChanged(child)` instead
-* Gui: `GuiEventListenerList#once` never registers the listener so it never fires
-    * after fixing, removing itself during `emit` will also cause a `ConcurrentModificationException`
-* Gui: `BaseStyles.Builder#setPaddingVertical` swaps left and right padding
-* Gui: `isFocussed`, `isActive` and `requestFocus` throw `IllegalStateException` for detached elements
-    * `isVisible` does as well if the element has a focus style
-    * fix: `isFocussed` should check `isAttached()` first, `requestFocus` needs its own guard
-* Gui: `Visibility.NONE` children still count towards `gap` in `LayoutUtil#updateAlignment`
+* Assets: (needs reproduced) `AssetHandle` is not thread safe so `executeWhenLoaded` callbacks could be lost
+    * assets load on separate threads and `setAsset` is `synchronized`, but `executeWhenLoaded` is not
+        * callback added while `setAsset` is notifying subscribers might never run (ex. image or gui document never appears)
+        * could also cause a `ConcurrentModificationException` in `setAsset`
+    * fix: guard `asset` and `onLoadSubscribers` with the same lock, but run callbacks outside of it
 
 ### Low-priority bugs
 
-* Gui: `StyleContainer` `hasHoverCondition` and `hasActiveCondition` never reset to false after styles are removed
-* Gui: `childrenIterator().remove()` skips layout invalidation and leaves the removed child's parent set
-    * fix: return a read-only iterator
-* Gui: `findElementById` throws `ClassCastException` if the id matches an element of a different type (docs only mention null)
-* Gui: (needs reproduced) `TextGuiElement` and `TextInputGuiElement` do not update `currentFontId` when the font is already loaded
-    * changing back to the default font may keep the previous font
 * JavaDocs and Sources no longer appear to be available in template project, perhaps issue with jitpack.io?
     * possibly related to: https://github.com/jitpack/jitpack.io/issues/8010
 

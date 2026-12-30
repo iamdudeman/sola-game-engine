@@ -258,6 +258,7 @@ public class TextInputGuiElement extends BaseInputGuiElement<TextInputStyles, Te
         });
       } else {
         font = fontAssetHandle.getAsset();
+        currentFontId = fontAssetId;
       }
     }
   }

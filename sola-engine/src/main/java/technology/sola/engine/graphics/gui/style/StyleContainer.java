@@ -229,6 +229,9 @@ public class StyleContainer<Style extends BaseStyles> {
   }
 
   private void recalculateConditions() {
+    hasHoverCondition = false;
+    hasActiveCondition = false;
+
     for (var conditionalStyle : conditionalStyles) {
       if (conditionalStyle.isHoverStyle()) {
         hasHoverCondition = true;

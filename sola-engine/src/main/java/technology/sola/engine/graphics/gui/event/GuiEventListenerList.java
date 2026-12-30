@@ -35,6 +35,8 @@ public class GuiEventListenerList<E extends GuiEvent> {
   public GuiEventSubscription once(GuiEventListener<E> eventListener) {
     GuiEventListener<E> oneTimeEventListener = new OneTimeEventListener(eventListener);
 
+    eventListeners.add(oneTimeEventListener);
+
     return () -> eventListeners.remove(oneTimeEventListener);
   }
 
@@ -51,7 +53,12 @@ public class GuiEventListenerList<E extends GuiEvent> {
    * @param event the event emitted
    */
   public void emit(E event) {
-    for (var eventListener : eventListeners) {
+    if (eventListeners.isEmpty()) {
+      return;
+    }
+
+    // iterate over a copy since listeners are able to add and remove listeners
+    for (var eventListener : List.copyOf(eventListeners)) {
       eventListener.onEvent(event);
     }
   }
@@ -72,8 +79,9 @@ public class GuiEventListenerList<E extends GuiEvent> {
 
     @Override
     public void onEvent(E event) {
-      original.onEvent(event);
+      // remove first so the original does not fire again if it causes another event to emit
       eventListeners.remove(this);
+      original.onEvent(event);
     }
   }
 }

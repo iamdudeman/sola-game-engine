@@ -18,6 +18,7 @@ import technology.sola.engine.input.Key;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 /**
  * GuiElement is the base class for all elements that can be rendered in a {@link GuiDocument}.
@@ -36,9 +37,10 @@ public abstract class GuiElement<Style extends BaseStyles, ElementType extends G
    */
   protected GuiElementBounds contentBounds;
   /**
-   * The list of children {@link GuiElement}s.
+   * The list of children {@link GuiElement}s. Event listeners are able to add and remove children while an event is being
+   * dispatched, so iteration must be safe from concurrent modification.
    */
-  final List<GuiElement<?, ?>> children = new ArrayList<>();
+  final List<GuiElement<?, ?>> children = new CopyOnWriteArrayList<>();
   /**
    * The maximum allowed size an element can be. {@link GuiElement#bounds} may be smaller than this.
    */
@@ -181,14 +183,14 @@ public abstract class GuiElement<Style extends BaseStyles, ElementType extends G
    * @return true if this element currently has keyboard focus
    */
   public boolean isFocussed() {
-    return getGuiDocument().isFocussed(this);
+    return isAttached() && getGuiDocument().isFocussed(this);
   }
 
   /**
-   * Focuses this element if it is able to have focus.
+   * Focuses this element if it is attached and able to have focus.
    */
   public void requestFocus() {
-    if (isFocusable()) {
+    if (isAttached() && isFocusable()) {
       getGuiDocument().requestFocus(this);
     }
   }
@@ -274,16 +276,16 @@ public abstract class GuiElement<Style extends BaseStyles, ElementType extends G
   }
 
   /**
-   * Searches the element tree for an element with the desired id. Returns null if not found.
+   * Searches the element tree for an element with the desired id and type. Returns null if not found.
    *
    * @param id           the id of the element to search for
    * @param elementClass the class of the element being searched
    * @param <T>          the element type
-   * @return the element with the desired id or null if not found
+   * @return the element with the desired id and type or null if not found
    */
   @Nullable
   public <T extends GuiElement<?, ?>> T findElementById(String id, Class<T> elementClass) {
-    if (id.equals(this.id)) {
+    if (id.equals(this.id) && elementClass.isInstance(this)) {
       return elementClass.cast(this);
     }
 
@@ -397,7 +399,8 @@ public abstract class GuiElement<Style extends BaseStyles, ElementType extends G
   }
 
   /**
-   * Returns an iterator over the child elements of this {@link GuiElement}.
+   * Returns a read-only iterator over the child elements of this {@link GuiElement}. Use
+   * {@link GuiElement#removeChild(GuiElement)} to remove a child.
    *
    * @return an iterator over the child elements of this {@link GuiElement}
    */
@@ -536,7 +539,10 @@ public abstract class GuiElement<Style extends BaseStyles, ElementType extends G
     }
 
     for (var child : children) {
-      child.onMousePressed(event);
+      // a listener may have removed this child while the event was being dispatched
+      if (child.parent == this) {
+        child.onMousePressed(event);
+      }
     }
 
     if (event.isAbleToPropagate() && shouldHandleMousePressedEvents() && bounds.contains(event.getMouseEvent())) {
@@ -551,7 +557,10 @@ public abstract class GuiElement<Style extends BaseStyles, ElementType extends G
     }
 
     for (var child : children) {
-      child.onMouseReleased(event);
+      // a listener may have removed this child while the event was being dispatched
+      if (child.parent == this) {
+        child.onMouseReleased(event);
+      }
     }
 
     if (event.isAbleToPropagate() && shouldHandleMouseReleasedEvents() && bounds.contains(event.getMouseEvent())) {
@@ -567,7 +576,10 @@ public abstract class GuiElement<Style extends BaseStyles, ElementType extends G
     }
 
     for (var child : children) {
-      child.onMouseMoved(event);
+      // a listener may have removed this child while the event was being dispatched
+      if (child.parent == this) {
+        child.onMouseMoved(event);
+      }
     }
 
     if (event.isAbleToPropagate()) {
@@ -591,7 +603,10 @@ public abstract class GuiElement<Style extends BaseStyles, ElementType extends G
     }
 
     for (var child : children) {
-      child.onTouch(event);
+      // a listener may have removed this child while the event was being dispatched
+      if (child.parent == this) {
+        child.onTouch(event);
+      }
     }
 
     if (event.isAbleToPropagate()) {

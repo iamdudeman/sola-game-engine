@@ -392,7 +392,7 @@ public class BaseStyles {
      */
     @SuppressWarnings("unchecked")
     public Self setPaddingVertical(@Nullable Integer topBottom) {
-      padding = new Padding(topBottom, padding.left(), topBottom, padding.right());
+      padding = new Padding(topBottom, padding.right(), topBottom, padding.left());
       return (Self) this;
     }
 
