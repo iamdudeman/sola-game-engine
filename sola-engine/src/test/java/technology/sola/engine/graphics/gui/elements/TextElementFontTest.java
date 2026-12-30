@@ -12,7 +12,6 @@ import technology.sola.engine.assets.graphics.font.DefaultFont;
 import technology.sola.engine.assets.graphics.font.Font;
 import technology.sola.engine.core.SolaPlatform;
 import technology.sola.engine.graphics.gui.GuiDocument;
-import technology.sola.engine.graphics.gui.GuiElement;
 import technology.sola.engine.graphics.gui.elements.input.TextInputGuiElement;
 import technology.sola.engine.graphics.gui.elements.input.TextInputStyles;
 import technology.sola.engine.graphics.gui.style.ConditionalStyle;
