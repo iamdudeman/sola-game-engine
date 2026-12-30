@@ -173,7 +173,7 @@ loadScripts(document, 'script');</script>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Iterator.html" title="class or interface in java.util" class="external-link">Iterator</a>&lt;<a href="GuiElement.html" title="class in technology.sola.engine.graphics.gui">GuiElement</a>&lt;?,<wbr>?&gt;&gt;</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#childrenIterator()" class="member-name-link">childrenIterator</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns an iterator over the child elements of this <a href="GuiElement.html" title="class in technology.sola.engine.graphics.gui"><code>GuiElement</code></a>.</div>
+<div class="block">Returns a read-only iterator over the child elements of this <a href="GuiElement.html" title="class in technology.sola.engine.graphics.gui"><code>GuiElement</code></a>.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="GuiElement.html" title="type parameter in GuiElement">ElementType</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#clearChildren()" class="member-name-link">clearChildren</a>()</code></div>
@@ -188,7 +188,7 @@ loadScripts(document, 'script');</script>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#findElementById(java.lang.String,java.lang.Class)" class="member-name-link">findElementById</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;T&gt;&nbsp;elementClass)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Searches the element tree for an element with the desired id.</div>
+<div class="block">Searches the element tree for an element with the desired id and type.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>&lt;T extends <a href="GuiElement.html" title="class in technology.sola.engine.graphics.gui">GuiElement</a>&lt;?,<wbr>
 ?&gt;&gt;<br><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;T&gt;</code></div>
@@ -289,7 +289,7 @@ loadScripts(document, 'script');</script>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#requestFocus()" class="member-name-link">requestFocus</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Focuses this element if it is able to have focus.</div>
+<div class="block">Focuses this element if it is attached and able to have focus.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>abstract <a href="GuiElement.html" title="type parameter in GuiElement">ElementType</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#self()" class="member-name-link">self</a>()</code></div>
@@ -483,7 +483,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="requestFocus()">
 <h3>requestFocus</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">requestFocus</span>()</div>
-<div class="block">Focuses this element if it is able to have focus.</div>
+<div class="block">Focuses this element if it is attached and able to have focus.</div>
 </section>
 </li>
 <li>
@@ -589,7 +589,7 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="type-parameters">&lt;T extends <a href="GuiElement.html" title="class in technology.sola.engine.graphics.gui">GuiElement</a>&lt;?,<wbr>
 ?&gt;&gt;</span>&nbsp;<span class="return-type">@Nullable T</span>&nbsp;<span class="element-name">findElementById</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;T&gt;&nbsp;elementClass)</span></div>
-<div class="block">Searches the element tree for an element with the desired id. Returns null if not found.</div>
+<div class="block">Searches the element tree for an element with the desired id and type. Returns null if not found.</div>
 <dl class="notes">
 <dt>Type Parameters:</dt>
 <dd><code>T</code> - the element type</dd>
@@ -597,7 +597,7 @@ loadScripts(document, 'script');</script>
 <dd><code>id</code> - the id of the element to search for</dd>
 <dd><code>elementClass</code> - the class of the element being searched</dd>
 <dt>Returns:</dt>
-<dd>the element with the desired id or null if not found</dd>
+<dd>the element with the desired id and type or null if not found</dd>
 </dl>
 </section>
 </li>
@@ -671,7 +671,8 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="childrenIterator()">
 <h3>childrenIterator</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Iterator.html" title="class or interface in java.util" class="external-link">Iterator</a>&lt;<a href="GuiElement.html" title="class in technology.sola.engine.graphics.gui">GuiElement</a>&lt;?,<wbr>?&gt;&gt;</span>&nbsp;<span class="element-name">childrenIterator</span>()</div>
-<div class="block">Returns an iterator over the child elements of this <a href="GuiElement.html" title="class in technology.sola.engine.graphics.gui"><code>GuiElement</code></a>.</div>
+<div class="block">Returns a read-only iterator over the child elements of this <a href="GuiElement.html" title="class in technology.sola.engine.graphics.gui"><code>GuiElement</code></a>. Use
+ <a href="#removeChild(technology.sola.engine.graphics.gui.GuiElement)"><code>removeChild(GuiElement)</code></a> to remove a child.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>an iterator over the child elements of this <a href="GuiElement.html" title="class in technology.sola.engine.graphics.gui"><code>GuiElement</code></a></dd>
