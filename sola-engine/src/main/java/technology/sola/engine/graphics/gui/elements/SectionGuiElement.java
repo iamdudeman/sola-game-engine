@@ -38,7 +38,7 @@ public class SectionGuiElement extends GuiElement<BaseStyles, SectionGuiElement>
 
     events().keyPressed().on(keyEvent -> {
       int keyCode = keyEvent.getKeyEvent().keyCode();
-      var direction = styles().getPropertyValue(BaseStyles::direction, DefaultStyleValues.DIRECTION);
+      var direction = styles().getPropertyValue(BaseStyles.DIRECTION, DefaultStyleValues.DIRECTION);
       int nextKeyCode = switch (direction) {
         case ROW -> Key.RIGHT.getCode();
         case ROW_REVERSE -> Key.LEFT.getCode();
@@ -104,7 +104,7 @@ public class SectionGuiElement extends GuiElement<BaseStyles, SectionGuiElement>
     if (focussedChildren.isEmpty()) {
       super.requestFocus();
     } else {
-      var direction = styles().getPropertyValue(BaseStyles::direction, DefaultStyleValues.DIRECTION);
+      var direction = styles().getPropertyValue(BaseStyles.DIRECTION, DefaultStyleValues.DIRECTION);
 
       if (direction == Direction.COLUMN_REVERSE || direction == Direction.ROW_REVERSE) {
         focussedChildren.get(focussedChildren.size() - 1).requestFocus();

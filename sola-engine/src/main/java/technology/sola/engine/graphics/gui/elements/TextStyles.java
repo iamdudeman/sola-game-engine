@@ -4,12 +4,26 @@ import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 import technology.sola.engine.graphics.Color;
 import technology.sola.engine.graphics.gui.style.BaseStyles;
+import technology.sola.engine.graphics.gui.style.StyleProperty;
 
 /**
  * TextStyles extends {@link BaseStyles} properties by adding extra properties for rendering text.
  */
 @NullMarked
 public class TextStyles extends BaseStyles {
+  /**
+   * Property key for {@link TextStyles#textColor()}.
+   */
+  public static final StyleProperty<TextStyles, Color> TEXT_COLOR = new StyleProperty<>(TextStyles::textColor);
+  /**
+   * Property key for {@link TextStyles#textAlignment()}.
+   */
+  public static final StyleProperty<TextStyles, TextAlignment> TEXT_ALIGNMENT = new StyleProperty<>(TextStyles::textAlignment);
+  /**
+   * Property key for {@link TextStyles#fontAssetId()}.
+   */
+  public static final StyleProperty<TextStyles, String> FONT_ASSET_ID = new StyleProperty<>(TextStyles::fontAssetId);
+
   @Nullable
   private final Color textColor;
   @Nullable

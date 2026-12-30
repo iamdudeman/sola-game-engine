@@ -57,7 +57,7 @@ class RootGuiElement extends GuiElement<BaseStyles, RootGuiElement> {
   @Override
   public boolean isVisible() {
     // the root has no ancestors, so only its own visibility matters
-    return styleContainer.getPropertyValue(BaseStyles::visibility, DefaultStyleValues.VISIBILITY) == Visibility.VISIBLE;
+    return styleContainer.getPropertyValue(BaseStyles.VISIBILITY, DefaultStyleValues.VISIBILITY) == Visibility.VISIBLE;
   }
 
   @Override
