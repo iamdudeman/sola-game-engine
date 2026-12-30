@@ -11,7 +11,7 @@ import technology.sola.engine.graphics.gui.elements.TextStyles;
 
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.*;
 
 class StyleContainerTest {
   @Test
@@ -68,5 +68,24 @@ class StyleContainerTest {
 
     styleContainer.removeStyle(newStyle);
     assertEquals(Color.WHITE, styleContainer.getPropertyValue(BaseStyles::background).color());
+  }
+
+  @Test
+  void removeStyle_shouldResetConditionFlags() {
+    var guiElement = Mockito.mock(TextGuiElement.class);
+    var styleContainer = new StyleContainer<>(guiElement);
+    var hoverStyle = ConditionalStyle.hover(new TextStyles.Builder<>().build());
+    var activeStyle = ConditionalStyle.active(new TextStyles.Builder<>().build());
+
+    styleContainer.addStyles(List.of(hoverStyle, activeStyle));
+    assertTrue(styleContainer.hasHoverCondition());
+    assertTrue(styleContainer.hasActiveCondition());
+
+    styleContainer.removeStyle(hoverStyle);
+    assertFalse(styleContainer.hasHoverCondition());
+    assertTrue(styleContainer.hasActiveCondition());
+
+    styleContainer.removeStyle(activeStyle);
+    assertFalse(styleContainer.hasActiveCondition());
   }
 }

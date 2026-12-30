@@ -2,9 +2,9 @@ package technology.sola.engine.graphics;
 
 import org.jspecify.annotations.NullMarked;
 
-import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * The Color class represents an argb color that can be used for rendering.
@@ -59,7 +59,8 @@ public class Color {
    * Constant used to normalize ARGB values to between 0 and 1.
    */
   public static final float ONE_DIV_255 = 1 / 255f;
-  private static final Map<Integer, Color> COLOR_CACHE = new HashMap<>();
+  // must be thread safe since assets are parsed on separate threads
+  private static final Map<Integer, Color> COLOR_CACHE = new ConcurrentHashMap<>();
 
   private final int alpha;
   private final int r;

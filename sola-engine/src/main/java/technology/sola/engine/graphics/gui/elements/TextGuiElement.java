@@ -129,6 +129,7 @@ public class TextGuiElement extends GuiElement<TextStyles, TextGuiElement> {
         });
       } else {
         font = fontAssetHandle.getAsset();
+        currentFontId = fontAssetId;
       }
     }
   }

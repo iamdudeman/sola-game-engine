@@ -5,6 +5,8 @@ import technology.sola.engine.graphics.gui.style.BaseStyles;
 import technology.sola.engine.graphics.gui.style.DefaultStyleValues;
 import technology.sola.engine.graphics.gui.style.property.*;
 
+import java.util.List;
+
 @NullMarked
 class LayoutUtil {
   static void rebuildLayout(GuiElement<?, ?> guiElement) {
@@ -37,7 +39,7 @@ class LayoutUtil {
         child.boundConstraints = new GuiElementBounds(0, 0, 0, 0);
         child.bounds = child.boundConstraints;
         child.contentBounds = child.bounds;
-        child.isLayoutChanged = false;
+        clearChildLayoutChanged(child);
         continue;
       }
 
@@ -104,9 +106,7 @@ class LayoutUtil {
 
     // only need apply alignment if either axis is not START
     if (mainAxisChildren != MainAxisChildren.START || crossAxisChildren != CrossAxisChildren.START) {
-      var guiElementChildrenInFlow = guiElement.children.stream()
-        .filter(child -> !child.styleContainer.getPropertyValue(BaseStyles::position, DefaultStyleValues.POSITION).isAbsolute())
-        .toList();
+      var guiElementChildrenInFlow = getChildrenInFlow(guiElement);
 
       AlignmentFunction alignmentFunction = switch (direction) {
         case ROW, ROW_REVERSE -> (child, childIndex) -> {
@@ -146,6 +146,16 @@ class LayoutUtil {
     guiElement.isLayoutChanged = false;
 
     guiElement.children.forEach(LayoutUtil::clearChildLayoutChanged);
+  }
+
+  /**
+   * Gets the children that take up layout space (not absolutely positioned and not {@link Visibility#NONE}).
+   */
+  private static List<GuiElement<?, ?>> getChildrenInFlow(GuiElement<?, ?> guiElement) {
+    return guiElement.children.stream()
+      .filter(child -> child.styles().getPropertyValue(BaseStyles::visibility, DefaultStyleValues.VISIBILITY) != Visibility.NONE)
+      .filter(child -> !child.styles().getPropertyValue(BaseStyles::position, DefaultStyleValues.POSITION).isAbsolute())
+      .toList();
   }
 
   private static GuiElementBounds recalculateBoundConstraints(GuiElement<?, ?> guiElement, int x, int y) {
@@ -330,9 +340,7 @@ class LayoutUtil {
     if (contentDimensions == null) {
       int gap = styles.getPropertyValue(BaseStyles::gap, 0);
       var direction = styles.getPropertyValue(BaseStyles::direction, DefaultStyleValues.DIRECTION);
-      var childrenInLayout = guiElement.children.stream()
-        .filter(child -> !child.styles().getPropertyValue(BaseStyles::position, DefaultStyleValues.POSITION).isAbsolute())
-        .toList();
+      var childrenInLayout = getChildrenInFlow(guiElement);
 
       if (direction == Direction.ROW || direction == Direction.ROW_REVERSE) {
         contentDimensions = new GuiElementDimensions(
