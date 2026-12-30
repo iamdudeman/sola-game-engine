@@ -19,7 +19,7 @@ import technology.sola.math.linear.Vector2D;
 public class ConvexPolygonEntityGraphicsModule extends SolaEntityGraphicsModule<View2Entry<ConvexPolygonRendererComponent, TransformComponent>> {
   @Override
   public View<View2Entry<ConvexPolygonRendererComponent, TransformComponent>> getViewToRender(World world) {
-    return world.createView().of(ConvexPolygonRendererComponent.class, TransformComponent.class);
+    return world.view().of(ConvexPolygonRendererComponent.class, TransformComponent.class);
   }
 
   @Override

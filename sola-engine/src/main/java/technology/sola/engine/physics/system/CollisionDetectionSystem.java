@@ -62,7 +62,7 @@ public class CollisionDetectionSystem extends EcsSystem {
     Set<CollisionManifold> collisionsThisIteration = new HashSet<>();
     Set<CollisionManifold> sensorDetectionsThisIteration = new HashSet<>();
 
-    var viewEntries = world.createView().of(ColliderComponent.class, TransformComponent.class).getEntries();
+    var viewEntries = world.view().of(ColliderComponent.class, TransformComponent.class).getEntries();
 
     collisionDetectionBroadPhase.populate(viewEntries);
 

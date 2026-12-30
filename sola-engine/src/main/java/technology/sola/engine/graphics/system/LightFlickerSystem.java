@@ -12,7 +12,7 @@ import technology.sola.engine.graphics.components.LightComponent;
 public class LightFlickerSystem extends EcsSystem {
   @Override
   public void update(World world, float deltaTime) {
-    for (var entry : world.createView().of(LightComponent.class).getEntries()) {
+    for (var entry : world.view().of(LightComponent.class).getEntries()) {
       entry.c1().tickFlicker(deltaTime);
     }
   }

@@ -14,7 +14,7 @@ import technology.sola.engine.graphics.components.SpriteComponent;
 public class SpriteAnimatorSystem extends EcsSystem {
   @Override
   public void update(World world, float deltaTime) {
-    for (var entry : world.createView().of(SpriteComponent.class, SpriteAnimatorComponent.class).getEntries()) {
+    for (var entry : world.view().of(SpriteComponent.class, SpriteAnimatorComponent.class).getEntries()) {
       SpriteComponent spriteComponent = entry.c1();
       SpriteAnimatorComponent spriteAnimatorComponent = entry.c2();
 

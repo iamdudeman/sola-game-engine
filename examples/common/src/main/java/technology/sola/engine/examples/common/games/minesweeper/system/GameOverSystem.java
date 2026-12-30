@@ -35,7 +35,7 @@ public class GameOverSystem extends EcsSystem {
 
   @Override
   public void update(World world, float deltaTime) {
-    world.createView().of(TransformComponent.class, MinesweeperSquareComponent.class).getEntries().forEach(entry -> {
+    world.view().of(TransformComponent.class, MinesweeperSquareComponent.class).getEntries().forEach(entry -> {
       MinesweeperSquareComponent squareComponent = entry.c2();
 
       if (squareComponent.isBomb()) {

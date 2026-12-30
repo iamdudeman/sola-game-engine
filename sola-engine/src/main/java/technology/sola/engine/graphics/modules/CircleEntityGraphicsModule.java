@@ -17,7 +17,7 @@ import technology.sola.engine.graphics.renderer.Renderer;
 public class CircleEntityGraphicsModule extends SolaEntityGraphicsModule<View2Entry<CircleRendererComponent, TransformComponent>> {
   @Override
   public View<View2Entry<CircleRendererComponent, TransformComponent>> getViewToRender(World world) {
-    return world.createView().of(CircleRendererComponent.class, TransformComponent.class);
+    return world.view().of(CircleRendererComponent.class, TransformComponent.class);
   }
 
   @Override

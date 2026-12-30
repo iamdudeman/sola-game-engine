@@ -18,7 +18,7 @@ import technology.sola.math.linear.Matrix3D;
 public class TriangleEntityGraphicsModule extends SolaEntityGraphicsModule<View2Entry<TriangleRendererComponent, TransformComponent>> {
   @Override
   public View<View2Entry<TriangleRendererComponent, TransformComponent>> getViewToRender(World world) {
-    return world.createView().of(TriangleRendererComponent.class, TransformComponent.class);
+    return world.view().of(TriangleRendererComponent.class, TransformComponent.class);
   }
 
   @Override

@@ -163,7 +163,7 @@ public class ServerMain {
         }
 
         newPlayerIds.forEach(playerId -> {
-          solaEcs.getWorld().createEntity(
+          solaEcs.getWorld().restoreEntity(
             playerId,
             "player-" + playerId,
             new TransformComponent(400, 400, 25),
@@ -184,7 +184,7 @@ public class ServerMain {
     private class ClientUpdateSystem extends EcsSystem {
       @Override
       public void update(World world, float v) {
-        var entries = world.createView().of(TransformComponent.class, PlayerComponent.class).getEntries();
+        var entries = world.view().of(TransformComponent.class, PlayerComponent.class).getEntries();
 
         if (entries.isEmpty()) {
           return;

@@ -100,7 +100,7 @@ public class CirclePopGame extends Sola {
       }
 
       if (point != null) {
-        for (var entry : world.createView().of(TransformComponent.class).getEntries()) {
+        for (var entry : world.view().of(TransformComponent.class).getEntries()) {
           var radius = entry.c1().getScaleX() * 0.5f;
           Circle circle = new Circle(
             radius,

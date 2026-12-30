@@ -17,7 +17,7 @@ import technology.sola.engine.graphics.renderer.Renderer;
 public class RectangleEntityGraphicsModule extends SolaEntityGraphicsModule<View2Entry<RectangleRendererComponent, TransformComponent>> {
   @Override
   public View<View2Entry<RectangleRendererComponent, TransformComponent>> getViewToRender(World world) {
-    return world.createView().of(RectangleRendererComponent.class, TransformComponent.class);
+    return world.view().of(RectangleRendererComponent.class, TransformComponent.class);
   }
 
   @Override

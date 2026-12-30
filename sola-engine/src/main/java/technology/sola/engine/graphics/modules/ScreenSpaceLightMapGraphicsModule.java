@@ -84,7 +84,7 @@ public class ScreenSpaceLightMapGraphicsModule extends SolaGraphicsModule {
     final var previousBlendFunction = renderer.getBlendFunction();
 
     lightImageRenderer.setBlendFunction(BlendMode.LIGHTEN);
-    world.createView().of(TransformComponent.class, LightComponent.class)
+    world.view().of(TransformComponent.class, LightComponent.class)
       .getEntries()
       .forEach(entry -> {
         TransformComponent transformComponent = entry.c1();

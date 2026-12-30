@@ -20,7 +20,7 @@ public class MinesweeperSquareEntityGraphicsModule extends SolaEntityGraphicsMod
 
   @Override
   public View<View2Entry<TransformComponent, MinesweeperSquareComponent>> getViewToRender(World world) {
-    return world.createView().of(TransformComponent.class, MinesweeperSquareComponent.class);
+    return world.view().of(TransformComponent.class, MinesweeperSquareComponent.class);
   }
 
   @Override

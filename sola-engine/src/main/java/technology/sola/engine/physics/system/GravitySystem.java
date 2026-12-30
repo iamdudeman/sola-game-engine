@@ -46,7 +46,7 @@ public class GravitySystem extends EcsSystem {
 
   @Override
   public void update(World world, float deltaTime) {
-    for (var entry : world.createView().of(DynamicBodyComponent.class).getEntries()) {
+    for (var entry : world.view().of(DynamicBodyComponent.class).getEntries()) {
       DynamicBodyComponent dynamicBodyComponent = entry.c1();
 
       if (!dynamicBodyComponent.isGrounded() && !dynamicBodyComponent.isKinematic()) {

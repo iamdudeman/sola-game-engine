@@ -126,7 +126,7 @@ public class NetworkingExample extends Sola {
               Entity entity = solaEcs.getWorld().findEntityByUniqueId(playerPosition.id());
 
               if (entity == null) {
-                solaEcs.getWorld().createEntity(
+                solaEcs.getWorld().restoreEntity(
                   playerPosition.id(),
                   "player-" + playerPosition.id(),
                   new TransformComponent(playerPosition.translate().x(), playerPosition.translate().y(), 25),
