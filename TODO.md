@@ -2,10 +2,34 @@
 
 ## Known Bugs List
 
-*
+* Gui: `StyleContainer` computed style cache leaks on browser platform
+    * cache is keyed by method reference (ex. `BaseStyles::visibility`), but TeaVM creates a new instance per evaluation
+        * cache never hits and grows until a style change clears it (1000 `isVisible()` calls -> 1000 entries, JVM has 1)
+    * fix: use `static final` property keys (like the conditions in `ConditionalStyle`)
+        * `getPropertyValue` needs to accept `Function<? super Style, ...>`
+        * public API impact: external callers passing method references would still leak
+* Gui: `ConcurrentModificationException` when children are changed inside a mouse or touch event listener
+    * ex. button `onAction` that removes itself or calls `clearChildren()` on its parent
+    * fix: iterate a snapshot in `GuiElement` `onMousePressed`, `onMouseReleased`, `onMouseMoved` and `onTouch` (or use `CopyOnWriteArrayList`)
+* Gui: `Visibility.NONE` element with nested children causes a full layout every frame
+    * `LayoutUtil#rebuildLayout` only clears `isLayoutChanged` for the hidden element and not its descendants
+    * fix: call `clearChildLayoutChanged(child)` instead
+* Gui: `GuiEventListenerList#once` never registers the listener so it never fires
+    * after fixing, removing itself during `emit` will also cause a `ConcurrentModificationException`
+* Gui: `BaseStyles.Builder#setPaddingVertical` swaps left and right padding
+* Gui: `isFocussed`, `isActive` and `requestFocus` throw `IllegalStateException` for detached elements
+    * `isVisible` does as well if the element has a focus style
+    * fix: `isFocussed` should check `isAttached()` first, `requestFocus` needs its own guard
+* Gui: `Visibility.NONE` children still count towards `gap` in `LayoutUtil#updateAlignment`
 
 ### Low-priority bugs
 
+* Gui: `StyleContainer` `hasHoverCondition` and `hasActiveCondition` never reset to false after styles are removed
+* Gui: `childrenIterator().remove()` skips layout invalidation and leaves the removed child's parent set
+    * fix: return a read-only iterator
+* Gui: `findElementById` throws `ClassCastException` if the id matches an element of a different type (docs only mention null)
+* Gui: (needs reproduced) `TextGuiElement` and `TextInputGuiElement` do not update `currentFontId` when the font is already loaded
+    * changing back to the default font may keep the previous font
 * JavaDocs and Sources no longer appear to be available in template project, perhaps issue with jitpack.io?
     * possibly related to: https://github.com/jitpack/jitpack.io/issues/8010
 
@@ -13,7 +37,14 @@
 
 ## Planned Cleanup List
 
-*
+* `GuiElement` performance
+    * `isLayoutChanged` walks to the root and creates a stream for every element every frame
+        * check attachment once and then recurse over the flags (1000 elements: ~24-46us -> ~3us)
+    * mouse and touch events call `isVisible()` per element which re-walks all ancestors, only own visibility is needed
+    * lazily create the listener lists in `GuiEventListenerList` (11 `ArrayList`s per element currently)
+* `GuiElement` public API
+    * document that `findElementsByType` ignores subclasses (`GuiTheme` uses it)
+    * `isActive()` is a getter that can change state and trigger a new layout
 
 -----------------------------------------------------------------------------------------------------------------------
 
