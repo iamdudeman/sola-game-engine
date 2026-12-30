@@ -3,7 +3,7 @@ plugins {
   id("technology.sola.sola-publishing")
 }
 
-val teaVmVersion = "0.10.0"
+val teaVmVersion = "0.17.1"
 
 dependencies {
   api(project(":sola-engine"))
